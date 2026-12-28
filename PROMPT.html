@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prompt War Room Pemilihan Rektor</title>
+<style>
+:root{--kayu:#2c1d16;--kayu2:#46301f;--kertas:#fbfaf7;--panel:#fff;--teks:#231c18;--redup:#6a5d54;--garis:#e2dad0;--biru:#1d4480;--biru-lembut:#e6edf7;--emas:#b5852a;--emas-lembut:#f6ecd4;--kode:#f3efe8;--fokus:#1d4480;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-tema=terang]){--kayu:#17100c;--kayu2:#33241a;--kertas:#1d1713;--panel:#271f1a;--teks:#f0e8df;--redup:#b9aa9d;--garis:#40342b;--biru:#8fb4ec;--biru-lembut:#22314a;--emas:#dcae55;--emas-lembut:#3d3018;--kode:#17110d;--fokus:#8fb4ec;color-scheme:dark}}
+:root[data-tema=gelap]{--kayu:#17100c;--kayu2:#33241a;--kertas:#1d1713;--panel:#271f1a;--teks:#f0e8df;--redup:#b9aa9d;--garis:#40342b;--biru:#8fb4ec;--biru-lembut:#22314a;--emas:#dcae55;--emas-lembut:#3d3018;--kode:#17110d;--fokus:#8fb4ec;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--kertas);color:var(--teks);font:16px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.jd{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;line-height:1.2;text-wrap:balance}
+a{color:var(--biru)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px;border-radius:4px}
+.lompat{position:absolute;left:-999px}.lompat:focus{left:12px;top:12px;background:var(--panel);padding:8px 14px;z-index:9}
+.tata{display:grid;grid-template-columns:268px minmax(0,1fr)}
+nav{background:var(--kayu);color:#efe4d6;height:100vh;position:sticky;top:0;overflow:auto;padding:26px 18px}
+nav .jd{font-size:19px;margin:0 0 18px}
+nav a{display:block;color:#e4d6c6;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14.5px;line-height:1.35}
+nav a:hover{background:var(--kayu2)}nav a.aktif{background:var(--kayu2);color:#fff;box-shadow:inset 3px 0 #d9a441}
+nav :focus-visible{outline-color:#d9a441}
+nav hr{border:0;border-top:1px solid #57402f;margin:14px 0}
+nav button{margin-top:16px;background:none;border:1px solid #7b614d;color:#efe4d6;padding:7px 12px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+main{padding:44px clamp(18px,4vw,60px) 90px;min-width:0}
+.isi{max-width:980px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,42px);margin:0 0 12px}
+.awal{font-size:18px;color:var(--redup);max-width:64ch;margin:0 0 22px}
+.btn{background:var(--biru);color:var(--kertas);border:1px solid var(--biru);border-radius:7px;padding:9px 16px;font:600 15px/1.3 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn.kedua{background:transparent;color:var(--biru)}
+.baris{display:flex;gap:10px;flex-wrap:wrap}
+section.alat{margin-top:52px}section.alat>h2{font-size:26px;margin:0 0 6px}section.alat>p{margin:0 0 18px;color:var(--redup);max-width:70ch}
+ol.tahap{list-style:none;margin:0;padding:0;border-top:1px solid var(--garis)}
+ol.tahap>li{border-bottom:1px solid var(--garis);padding:14px 0}
+.th{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center}
+.th input{width:20px;height:20px;accent-color:var(--biru)}
+.th .jd{font-size:18px;font-weight:600}.th small{display:block;color:var(--redup);font:14px/1.45 "Segoe UI",sans-serif;margin-top:2px}
+li.usai .jd label{text-decoration:line-through;text-decoration-thickness:1px;color:var(--redup)}
+ol.tahap details{margin:8px 0 0 40px}summary{cursor:pointer;color:var(--biru);font-size:14.5px}
+.sidang{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr);gap:26px;background:var(--panel);border:1px solid var(--garis);border-radius:12px;padding:22px}
+.sidang svg{width:100%;height:auto;display:block}
+.kursi{cursor:pointer}.kursi circle{fill:var(--kertas);stroke:var(--redup);stroke-width:1.6}
+.kursi text{font:600 11px "Segoe UI",sans-serif;fill:var(--teks);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.kursi.dukung circle{fill:var(--biru);stroke:var(--biru)}.kursi.dukung text{fill:var(--kertas)}
+.kursi.absen circle{fill:none;stroke-dasharray:3 3;opacity:.7}.kursi.absen text{opacity:.55}
+.kursi.rektor{cursor:default}.kursi.rektor circle{fill:var(--garis);stroke:none}
+.kursi:focus{outline:none}.kursi:focus-visible circle{stroke:var(--emas);stroke-width:4}
+.sidang.sa{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}
+.kuas{border:0;padding:0;margin:0 0 10px;min-width:0}.kuas legend{font-size:14px;color:var(--redup);padding:0;margin-bottom:6px}
+#kuas{display:flex;flex-wrap:wrap;gap:6px}#kuas label{display:flex;align-items:center;gap:7px;border:1px solid var(--garis);border-radius:7px;padding:5px 11px;font-size:14px;cursor:pointer}
+#kuas label:has(:checked){border-color:var(--teks);box-shadow:inset 0 0 0 1px var(--teks);font-weight:600}#kuas label:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:2px}
+#kuas input{position:absolute;opacity:0;width:1px;height:1px}#kuas i{width:12px;height:12px;border-radius:50%}
+.ks{cursor:pointer}.ks path{stroke:var(--panel);stroke-width:.8}.ks circle{fill:none;stroke:var(--redup);stroke-width:1}
+.ks.pilih circle{stroke:var(--teks);stroke-width:2.8}.ks.absen circle{stroke-dasharray:2.5 2.5}.ks.absen path{fill:none!important;stroke:none}
+.ks:focus{outline:none}.ks:focus-visible circle{stroke:var(--emas);stroke-width:4}
+.info{font-size:14px;color:var(--redup);margin:6px 0 10px;min-height:1.6em}
+.alatsa{display:flex;gap:9px 12px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:14px}.alatsa .btn{padding:6px 12px;font-size:14px}
+.alatsa select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--redup);border-radius:6px;padding:5px 8px;margin-left:6px;max-width:210px}
+.urut{list-style:none;margin:0;padding:0}.urut li{padding:7px 0}.urut li.batas{border-top:2px dashed var(--emas)}
+.urut div:first-child{display:flex;justify-content:space-between;font-size:14.5px;font-variant-numeric:tabular-nums}.urut .bilah{height:11px;margin:4px 0 0}
+.urut .kami{font-weight:700}
+.meja{fill:var(--emas-lembut);stroke:var(--emas);stroke-width:1.2}
+.ket{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--redup);margin-top:8px}
+.ket i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--redup);margin-right:6px;vertical-align:-1px}
+.ket .b1{background:var(--biru);border-color:var(--biru)}.ket .b2{border-style:dashed}.ket .b3{background:var(--garis);border-color:var(--garis)}
+.hasil{margin:0 0 20px}.hasil h3{font-size:16px;margin:0 0 2px}.hasil .angka{font-variant-numeric:tabular-nums;font-size:15px}
+.bilah{position:relative;height:16px;background:var(--kode);border-radius:4px;margin:8px 0 6px;overflow:hidden}
+.bilah b{position:absolute;inset:0 auto 0 0;background:var(--biru);transition:width .2s}
+.bilah u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--emas)}
+.putusan{font-weight:600}.beda{border-left:4px solid var(--emas);background:var(--emas-lembut);padding:9px 13px;border-radius:0 6px 6px 0;font-size:14.5px;margin:0 0 14px}
+.dok{margin-top:64px;border-top:3px solid var(--kayu2);padding-top:12px}
+.dok h2{font-size:27px;margin:52px 0 12px}.dok h3{font-size:19.5px;margin:32px 0 8px}
+.dok p,.dok li{max-width:76ch}.dok li{margin:4px 0}.dok hr{display:none}
+.gulir{overflow-x:auto;margin:16px 0;border:1px solid var(--garis);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.8px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--garis)}tr:last-child td{border-bottom:0}
+th{background:var(--kode);font-weight:600}
+code{font-family:"Cascadia Code",Consolas,monospace;font-size:.88em;background:var(--kode);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--kode);border:1px solid var(--garis);border-radius:8px;padding:15px 17px;overflow:auto;font-size:14px;line-height:1.55;margin:0}
+pre code{background:none;padding:0;overflow-wrap:normal}pre.pesan{white-space:pre-wrap}
+.kb{position:relative;margin:14px 0}.kb>button{position:absolute;top:8px;right:8px;font-size:13px;padding:4px 10px;background:var(--panel)}.kb pre{padding-right:92px}
+.kabar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--kayu);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}.kabar.ada{opacity:1}
+@media (max-width:900px){.tata{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;padding:14px 18px}nav .daftar{display:flex;overflow-x:auto;gap:4px}nav .daftar a{white-space:nowrap}nav hr{display:none}nav .jd{margin-bottom:8px}nav button{margin-top:8px}.sidang,.sidang.sa{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.sidang{padding:16px}.gsa{overflow-x:auto}.sidang #denahsa{width:760px;max-width:none}.th{grid-template-columns:26px 1fr}.th .btn{grid-column:2;justify-self:start}ol.tahap details{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav,.alat,.kb>button,.baris{display:none}.tata{display:block}}
+</style>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<div class="tata">
+<nav aria-label="Daftar isi"><p class="jd">War Room Pemilihan Rektor</p>
+<div class="daftar"><a href="#urutan">Urutan kerja</a><a href="#hitung-sa">Hitung suara Senat</a><a href="#hitung">Hitung suara MWA</a><hr><a href="#bagian-0">Bagian 0 · Untuk pemilik proyek</a><a href="#bagian-1">1 · Konteks</a><a href="#bagian-2">2 · Pengguna, ukuran berhasil, dan anti-tujuan</a><a href="#bagian-3">3 · Cara kerja</a><a href="#bagian-4">4 · Aturan pemilihan</a><a href="#bagian-5">5 · Data</a><a href="#bagian-6">6 · Mesin hitung</a><a href="#bagian-7">7 · Layar</a><a href="#bagian-8">8 · Ruang rapat 3D</a><a href="#bagian-9">9 · Program kerja interaktif</a><a href="#bagian-10">10 · Tampilan</a><a href="#bagian-11">11 · Teknis dan keamanan</a><a href="#bagian-12">12 · Gerbang mutu</a><a href="#bagian-13">13 · Tahap</a><a href="#bagian-14">14 · Pesan siap kirim per tahap</a><a href="#bagian-15">15 · Berhenti dan tanya pemilik</a><a href="#bagian-16">16 · Sumber</a></div>
+<button type="button" id="tema">Ganti tema</button></nav>
+<main id="isi"><div class="isi">
+<h1>Prompt War Room Pemilihan Rektor UGM</h1>
+<p class="awal">Panduan untuk membangun aplikasi localhost: peta dukungan SA dan MWA, simulasi suara, ruang rapat 3D, dan program kerja interaktif. Halaman ini tidak memuat nama anggota atau arah dukungan.</p>
+<div class="baris"><button class="btn" type="button" id="semua">Salin seluruh prompt</button><a class="btn kedua" style="text-decoration:none" href="#bagian-0">Baca persiapan</a></div>
+
+<section class="alat" id="urutan"><h2>Urutan kerja</h2><p>Kirim satu pesan per percakapan. Centang tahap setelah hasilnya Anda terima. Centang tersimpan di browser ini.</p><ol class="tahap"><li><div class="th"><input type="checkbox" id="W0"><div class="jd"><label for="W0">W0 · Rancangan</label><small><code>docs/SPEC.md</code>, <code>docs/PLAN.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, dan satu pratinjau HTML statis berisi Ringkasan, peta MWA, dan sketsa ruang 3D dengan data fiktif</small></div><button class="btn" type="button" data-salin="pW0" aria-label="Salin pesan W0">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW0">Baca docs/PROMPT.md mulai dari &quot;## 1 · Konteks&quot; sampai selesai (abaikan Bagian 0) dan lihat docs/acuan/ruang-rapat.webp.
+
+Kerjakan Tahap W0 saja. Tulis docs/SPEC.md, docs/PLAN.md, AGENTS.md, dan CLAUDE.md. Buat docs/pratinjau/index.html yang bisa dibuka tanpa server: layar Ringkasan, peta MWA dengan bobot Menteri, dan sketsa ruang rapat. Pakai data fiktif.
+
+Perubahan keputusan dari pemilik: tidak ada.
+(Ganti baris di atas bila ada. Perubahan ini mengalahkan isi prompt. Catat di docs/SPEC.md dan AGENTS.md beserta bagian yang terpengaruh.)
+
+Sebutkan bagian prompt yang bertentangan atau kurang jelas, beserta usulanmu. Jangan memasang paket. Jangan meminta atau membuka Excel asli. Berhenti setelah laporan docs/laporan/W0.md selesai.</pre></details></li><li><div class="th"><input type="checkbox" id="W1"><div class="jd"><label for="W1">W1 · Kerangka dan impor</label><small>Aplikasi berjalan di <code>127.0.0.1</code>, dua basis data, data contoh, alur impor lengkap termasuk program, layar kandidat, samarkan nama, <code>warroom.cmd</code>, <code>periksa-rahasia.cmd</code>, keamanan §11.3 kecuali cadangan dan hapus semua data</small></div><button class="btn" type="button" data-salin="pW1" aria-label="Salin pesan W1">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW1">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W1 saja, sesuai barisnya di §13. Bagian terpenting: §4, §5, §7, §9.1, §10, §11. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Mulai dari scripts/data-contoh.mts yang meniru semua keanehan Excel di §5.1, lalu tulis tes impor sampai gagal, baru implementasikan. Pasang penjagaan Host, Origin, dan CSP sejak awal. Uji hanya dengan contoh/pemetaan-contoh.xlsx. Impor program dari .xlsx dan .md termasuk tahap ini.
+
+Di akhir, jelaskan langkah saya membuka warroom.cmd dan mengimpor Excel asli sendiri. Berhenti setelah docs/laporan/W1.md selesai.</pre></details></li><li><div class="th"><input type="checkbox" id="W2"><div class="jd"><label for="W2">W2 · Mesin hitung</label><small>Semua fungsi §6 dengan tes, termasuk <code>putarUlang</code></small></div><button class="btn" type="button" data-salin="pW2" aria-label="Salin pesan W2">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW2">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W2 saja, sesuai barisnya di §13. Bagian terpenting: §4, §6, §8.4. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Ubah setiap baris §6.3 dan setiap sifat §6.6 menjadi tes, tunjukkan tesnya gagal, lalu implementasikan. Pakai bilangan bulat untuk bobot MWA. Semua keacakan berseed.
+
+Laporkan waktu 10.000 percobaan berantai dan tampilkan contoh hasil dari data sintetis. Berhenti setelah docs/laporan/W2.md selesai.</pre></details></li><li><div class="th"><input type="checkbox" id="W3"><div class="jd"><label for="W3">W3 · Peta dan simulasi</label><small>Ringkasan, Senat, MWA, panel anggota, Simulasi, tindak lanjut, serta layar profil aturan dan asumsi di <code>/data</code></small></div><button class="btn" type="button" data-salin="pW3" aria-label="Salin pesan W3">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW3">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0). Lihat juga docs/pratinjau/index.html.
+
+Kerjakan Tahap W3 saja, sesuai barisnya di §13. Bagian terpenting: §5.5, §6, §7, §10. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Bangun Ringkasan, Senat, MWA, panel anggota, Simulasi, tindak lanjut, serta layar profil aturan dan asumsi. Setiap angka peluang menampilkan asumsi, galat, dan waktu data. Pastikan mode samarkan nama berlaku di semua layar dan judul tab.
+
+Buka aplikasinya di browser dan periksa di 1920×1080, 1366×768, dan 768 px pada kedua tema. Berhenti setelah docs/laporan/W3.md selesai.</pre></details></li><li><div class="th"><input type="checkbox" id="W4"><div class="jd"><label for="W4">W4 · Ruang rapat 3D</label><small>Ruang, dua susunan kursi, avatar, sidang, kampus per fakultas (§8.7), denah 2D</small></div><button class="btn" type="button" data-salin="pW4" aria-label="Salin pesan W4">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW4">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0). Lihat juga docs/acuan/ruang-rapat.webp.
+
+Kerjakan Tahap W4 saja, sesuai barisnya di §13. Bagian terpenting: §6.4, §7.3, §8, §10. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Urutannya: tes dan fungsi susunKursi, denah 2D, ruangan, avatar instanced, kamera, animasi sidang, lalu kampus 3D (§8.7). Animasi memutar hasil dari mesin W2, tidak menghitung sendiri. Avatar tidak meniru wajah siapa pun.
+
+Ukur fps, draw call, dan jumlah segitiga pada mode SA dengan 90 orang. Bandingkan tangkapan layar sudut &quot;Pintu masuk&quot; dengan foto acuan. Berhenti setelah docs/laporan/W4.md selesai.</pre></details></li><li><div class="th"><input type="checkbox" id="W5"><div class="jd"><label for="W5">W5 · Program</label><small>Lima tampilan program dan mode pemaparan</small></div><button class="btn" type="button" data-salin="pW5" aria-label="Salin pesan W5">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW5">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W5 saja, sesuai barisnya di §13. Bagian terpenting: §4.1, §9, §10. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Bangun lima tampilan program dan rute /paparan di atas data program yang sudah diimpor sejak W1. Kolom yang tidak ada di sumber dibiarkan &quot;belum diisi&quot;. Pisahkan kueri paparan dari kueri lain, lalu buktikan dengan tes bahwa /paparan tidak memuat data orang atau program internal.
+
+Berhenti setelah docs/laporan/W5.md selesai.</pre></details></li><li><div class="th"><input type="checkbox" id="W6"><div class="jd"><label for="W6">W6 · Pemantapan</label><small>Cadangan, hapus data, aksesibilitas, uji alur rapat, <code>docs/PANDUAN.md</code> untuk operator</small></div><button class="btn" type="button" data-salin="pW6" aria-label="Salin pesan W6">Salin pesan</button></div><details><summary>Lihat pesan</summary><pre class="pesan" id="pW6">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W6 saja, sesuai barisnya di §13. Bagian terpenting: §11, §12, §15. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Bangun cadangan terenkripsi, pemulihan, dan hapus semua data. Jalankan semua gerbang §12 dan tulis hasil terukurnya dalam satu tabel. Lakukan alur rapat dari awal sampai akhir dengan data contoh dan catat waktunya.
+
+Tulis docs/PANDUAN.md untuk operator yang bukan programmer. Berhenti setelah docs/laporan/W6.md selesai.</pre></details></li></ol></section>
+
+<section class="alat" id="hitung-sa"><h2>Hitung suara Senat Akademik</h2><p>Setiap anggota memberi tiga suara kepada tiga kandidat berbeda, dan tiga kandidat teratas lolos ke MWA. Pilih kandidat, lalu klik kursi yang memberinya suara. Klik lagi untuk membatalkan.</p>
+<div class="sidang sa"><div>
+<fieldset class="kuas"><legend>Klik kursi untuk memberi suara kepada</legend><div id="kuas"></div></fieldset>
+<div class="gsa"><svg viewBox="34 24 552 366" role="group" aria-label="Denah 90 kursi Senat Akademik. Pakai tombol panah untuk berpindah kursi" id="denahsa"></svg></div>
+<p class="info" id="infosa">Arahkan ke kursi untuk melihat unitnya.</p>
+<div class="alatsa"><label>Satu unit sekaligus <select id="unitsa"></select></label><button class="btn kedua" type="button" id="beriunit">Terapkan ke unit</button></div>
+<div class="alatsa"><label>Jumlah kandidat <select id="jmlsa"><option>4<option>5<option selected>6<option>7<option>8</select></label><button class="btn kedua" type="button" id="acaksa">Isi sisa suara secara acak</button><button class="btn kedua" type="button" id="kosongsa">Kosongkan</button></div>
+</div><div><div id="hasilsa"></div><p class="info" role="status" id="ringkassa"></p></div></div>
+<p style="font-size:14px;margin-top:10px">Memakai skema satu orang tiga suara dari catatan tim, bukan penilaian lima kriteria di PerMWA 3/2016. Kursi hanya menunjukkan unit, dan pilihan Anda tidak disimpan.</p></section>
+
+<section class="alat" id="hitung"><h2>Hitung suara MWA</h2><p>Klik kursi untuk menandai mendukung, lalu klik lagi untuk menandai absen. Kursi ini hanya nomor, dan pilihan Anda tidak disimpan.</p>
+<div class="sidang"><div><svg viewBox="0 0 520 330" role="group" aria-label="Denah 19 kursi MWA" id="denah"></svg>
+<div class="ket"><span><i class="b1"></i>Mendukung</span><span><i></i>Belum / pihak lain</span><span><i class="b2"></i>Absen</span><span><i class="b3"></i>Rektor, tanpa hak suara</span></div></div>
+<div aria-live="polite" id="hasil"></div></div></section>
+
+<article class="dok"><p>Aplikasi localhost untuk tim pemenangan satu bakal calon Rektor Universitas Gadjah Mada. Isinya peta dukungan di Senat Akademik (SA) dan Majelis Wali Amanat (MWA), simulasi suara kedua tahap, ruang rapat 3D berisi avatar semua anggota, dan program kerja yang bisa dijelajahi.</p>
+<p>Disusun 23 Desember 2026. Prompt ini sengaja tidak memuat nama anggota, nama kandidat, atau arah dukungan siapa pun, selain nama pejabat lama di tautan berita publik (§16). Data anggota masuk lewat impor Excel di laptop pemilik.</p>
+<h2 id="bagian-0">Bagian 0 · Untuk pemilik proyek (agent mengabaikan bagian ini)</h2>
+<h3>0.1 Siapkan folder</h3>
+<p>War Room dibuat sebagai proyek terpisah dari Satu Kampus. Satu Kampus melarang data per orang dan ditujukan bagi pimpinan UGM yang sedang menjabat, sedangkan War Room berisi perkiraan sikap per orang.</p>
+<p>Jalankan dari folder yang berisi <code>PROMPT.md</code> ini:</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force E:\war-room-rektor\docs\acuan | Out-Null
+Copy-Item .\PROMPT.md, .\PROMPT.html E:\war-room-rektor\docs\
+Copy-Item .\acuan\ruang-rapat.webp E:\war-room-rektor\docs\acuan\
+Set-Location E:\war-room-rektor
+git init -b main
+</code></pre>
+<p>Node 24 yang dibutuhkan sudah ada di proyek Satu Kampus. Agent memakainya sendiri sesuai §11.1, jadi Anda tidak perlu mengatur apa pun.</p>
+<h3>0.2 Jaga berkas rahasia</h3>
+<ul>
+<li>Jangan salin Excel asli ke folder proyek dan jangan lampirkan ke percakapan agent. Agent bekerja dengan Excel tiruan yang bentuknya sama.</li>
+<li>Setelah tahap W1 selesai, buka aplikasi dengan klik dua kali <code>warroom.cmd</code>, lalu impor berkas asli lewat menu <strong>Data dan Aturan</strong>. Data asli tersimpan di <code>E:\war-room-data</code>, terpisah dari folder proyek.</li>
+<li>Setelah impor data asli dan di akhir setiap tahap, klik dua kali <code>periksa-rahasia.cmd</code>. Hasilnya harus 0 temuan.</li>
+<li>Tutup aplikasi itu sebelum mengirim pesan tahap berikutnya kepada agent.</li>
+<li>Pastikan <code>E:\war-room-rektor</code> dan <code>E:\war-room-data</code> tidak ikut tersinkron ke OneDrive atau Google Drive.</li>
+<li>Nyalakan <strong>Pengaturan &gt; Privasi &amp; keamanan &gt; Enkripsi perangkat</strong> dan pastikan drive E: ikut terenkripsi. Windows Home tidak punya pengaturan BitLocker lengkap. Bila menu itu tidak ada, tunda impor data asli sampai disk terenkripsi dengan cara lain.</li>
+</ul>
+<h3>0.3 Cara menjalankan</h3>
+<p>Buka folder <code>E:\war-room-rektor</code> di Claude Code atau Codex, lalu kirim pesan tahap W0 dari §14. Agent berhenti di akhir setiap tahap. Baca laporannya, coba hasilnya, lalu kirim pesan tahap berikutnya. Pakai satu percakapan per tahap.</p>
+<p>Mulai W1, <code>warroom.cmd</code> membuka aplikasi dengan data asli Anda. Untuk mematikan aplikasi, tutup jendela hitam (konsol) yang terbuka bersamanya. Menutup browser saja tidak cukup.</p>
+<h3>0.4 Keputusan bawaan</h3>
+<p>Bila ada yang tidak cocok, tulis perubahannya di baris "Perubahan keputusan" pada pesan W0. Mengubah tabel ini saja tidak berpengaruh karena agent tidak membacanya.</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hal</th>
+<th>Bawaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tempat berjalan</td>
+<td>Satu laptop, <code>127.0.0.1</code>, tanpa internet saat dipakai</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pengguna</td>
+<td>Satu operator mengisi data, tim melihat di layar rapat</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Stack</td>
+<td>Sama dengan Satu Kampus, ditambah pustaka 3D</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Aturan SA</td>
+<td>"Satu orang tiga suara" sebagai bawaan, penilaian lima kriteria tersedia</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Aturan MWA</td>
+<td>Menteri 35%, sisanya dibagi rata, Rektor tanpa suara</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Avatar</td>
+<td>Figur bergaya dengan inisial, tanpa meniru wajah asli</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Identitas</td>
+<td>Tanpa logo resmi UGM, penanda "Dokumen internal tim · simulasi" di setiap layar kecuali mode pemaparan</td>
+</tr>
+</tbody>
+</table></div>
+<h3>0.5 Yang perlu Anda pastikan</h3>
+<ol>
+<li><strong>Aturan resmi periode 2027–2032.</strong> Saat prompt ini disusun, aturan dan jadwalnya belum ditemukan. Begitu terbit, sesuaikan di menu Data dan Aturan.</li>
+<li><strong>Pilihan ke-2 dan ke-3 setiap anggota SA.</strong> Excel mencatat satu pilihan per orang, sedangkan skema tiga suara memerlukan tiga.</li>
+<li><strong>Arti kolom "Status Quo".</strong> Kolom itu bisa berarti kandidat tertentu atau kelompok yang kandidatnya belum jelas. Aplikasi akan menanyakannya saat impor.</li>
+</ol>
+<hr />
+<h2 id="bagian-1">1 · Konteks</h2>
+<p>Kamu membangun War Room dari nol di folder ini. Folder ini berisi <code>docs/PROMPT.md</code>, <code>docs/PROMPT.html</code> (salinan untuk dibaca manusia), dan <code>docs/acuan/ruang-rapat.webp</code> (foto ruang rapat sebagai acuan suasana 3D).</p>
+<p>Pemilihan berjalan dalam dua tahap:</p>
+<ol>
+<li><strong>Seleksi di SA.</strong> Sekitar 90 anggota memilih dari semua bakal calon. Tiga nama lolos.</li>
+<li><strong>Pemilihan di MWA.</strong> 19 anggota memilih satu dari tiga nama. Menteri memegang 35% suara dan Rektor yang menjabat tidak memilih.</li>
+</ol>
+<p>Kedua tahap menuntut strategi berbeda. Di SA, menjadi pilihan kedua atau ketiga bagi banyak orang sudah cukup. Di MWA, yang menentukan adalah mayoritas dan posisi Menteri.</p>
+<p>War Room harus menjawab empat pertanyaan ini dalam satu rapat:</p>
+<ul>
+<li>Seberapa besar peluang kandidat utama lolos tiga besar, lalu terpilih?</li>
+<li>Kombinasi suara mana saja yang cukup untuk menang?</li>
+<li>Siapa yang perlu ditemui lebih dulu, dan siapa yang menghubungi?</li>
+<li>Program mana yang paling relevan untuk dibicarakan dengan orang itu?</li>
+</ul>
+<h2 id="bagian-2">2 · Pengguna, ukuran berhasil, dan anti-tujuan</h2>
+<p><strong>Pengguna:</strong> operator (mengisi dan mengimpor data), kandidat utama dan tim inti (membaca di layar rapat), serta PIC (menerima daftar tindak lanjut dari operator).</p>
+<p><strong>Berhasil bila:</strong></p>
+<ul>
+<li>Operator mengimpor Excel dan melihat peta kedua lembaga dalam waktu paling lama 5 menit, termasuk memetakan kolom.</li>
+<li>Mengubah sikap satu anggota langsung memperbarui hitungan suara, dan peluang hasil simulasi menyusul dalam waktu paling lama 3 detik.</li>
+<li>Setiap angka peluang menampilkan asumsi, jumlah percobaan, dan waktu data terakhir diubah.</li>
+<li>Ruang 3D menampilkan 19 anggota MWA atau 90 anggota SA dengan ≥ 30 fps di laptop pemilik.</li>
+<li>Tidak ada permintaan jaringan keluar saat aplikasi dipakai (dibuktikan dengan tes).</li>
+</ul>
+<p><strong>Anti-tujuan.</strong> Pekerjaan gagal bila salah satu terjadi, walaupun aplikasinya jalan:</p>
+<ul>
+<li>perkiraan sikap terlihat seperti hasil suara resmi;</li>
+<li>peluang ditampilkan sebagai kepastian, atau tanpa asumsinya;</li>
+<li>nama atau sikap anggota muncul di log, commit, tangkapan layar, laporan, atau layar pemaparan;</li>
+<li>sikap, agama, pandangan politik, atau kesehatan seseorang ditebak dari nama, gelar, atau organisasinya;</li>
+<li>ada fitur untuk menekan, mengancam, menjanjikan imbalan, menyebar kabar bohong, atau membongkar pilihan seseorang setelah pemungutan suara rahasia;</li>
+<li>wajah orang sungguhan dibuat atau diubah oleh AI. Foto asli yang dipasang tim sendiri boleh;</li>
+<li>agent membuka Excel asli milik pemilik.</li>
+</ul>
+<h2 id="bagian-3">3 · Cara kerja</h2>
+<p>Kamu memegang tiga peran: analis pemilu (hitungan suara harus tahan diperdebatkan), perancang produk, dan lead engineer.</p>
+<ul>
+<li>Kerjakan satu tahap yang diminta (§13), lalu berhenti. Jangan mulai tahap berikutnya.</li>
+<li>Klaim "selesai" disertai bukti: keluaran perintah, angka terukur, atau tangkapan layar dari <strong>data sintetis</strong>. Yang tidak bisa diukur ditulis "belum diukur" beserta alasannya.</li>
+<li>Mesin hitung dikerjakan dengan tes lebih dulu. Tulis tes, jalankan sampai gagal, lalu implementasikan.</li>
+<li>Baca dokumentasi pustaka yang terpasang sebelum memakai API-nya.</li>
+<li>Catat keputusan di <code>docs/PLAN.md</code> dan hasil tahap di <code>docs/laporan/W*.md</code>.</li>
+<li>Commit kecil per tahap dengan pesan bahasa Indonesia. Jangan push dan jangan membuat repositori jarak jauh.</li>
+<li>Pada W0, buat <code>AGENTS.md</code> berisi ringkasan §2 (anti-tujuan), §3, §11, dan §15, serta <code>CLAUDE.md</code> yang merujuk ke <code>AGENTS.md</code>.</li>
+</ul>
+<h2 id="bagian-4">4 · Aturan pemilihan</h2>
+<p>Semua aturan disimpan sebagai <strong>profil aturan</strong> yang bisa diganti di menu Data dan Aturan. Jangan menanam angka aturan di komponen UI.</p>
+<h3>4.1 Dasar yang sudah diperiksa</h3>
+<p>Sumber: Peraturan MWA UGM Nomor 3 Tahun 2016 dan perubahannya, Nomor 1 Tahun 2022. Perubahan 2022 menyentuh Pasal 3, 5, 8, 14, 15, dan 21. Pasal tentang penilaian SA dan pemungutan suara MWA tidak berubah.</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Hal</th>
+<th>Ketentuan</th>
+<th>Pasal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rapat pleno SA sah</td>
+<td>Hadir lebih dari 2/3 anggota. Bila belum terpenuhi, ditunda 2×15 menit lalu dinyatakan sah</td>
+<td>13(2)</td>
+</tr>
+<tr>
+<td>Penilaian SA</td>
+<td>Lima kriteria: komitmen pada nilai dan jati diri UGM, menjaga keutuhan dan keberlanjutan UGM, integritas dan komitmen, kepemimpinan dan kemampuan manajerial, wawasan pendidikan tinggi</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Hasil SA</td>
+<td>Tiga calon. Bila bakal calon tiga atau kurang, semuanya ditetapkan</td>
+<td>17(1)–(2)</td>
+</tr>
+<tr>
+<td>Rincian penilaian SA</td>
+<td>Ditentukan rapat pleno SA</td>
+<td>17(4)</td>
+</tr>
+<tr>
+<td>Rapat MWA sah</td>
+<td>Hadir lebih dari 2/3 anggota, dengan penundaan yang sama</td>
+<td>19(2)</td>
+</tr>
+<tr>
+<td>Cara memilih di MWA</td>
+<td>Musyawarah dahulu, lalu pemungutan suara bila tidak mufakat</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Bobot suara</td>
+<td>Menteri 35% dari keseluruhan suara, sisa 65% dibagi rata kepada anggota lain</td>
+<td>23(1)–(3)</td>
+</tr>
+<tr>
+<td>Rektor</td>
+<td>Tidak memiliki hak suara</td>
+<td>23(5)</td>
+</tr>
+<tr>
+<td>Yang memilih</td>
+<td>Anggota MWA yang hadir</td>
+<td>24(1)</td>
+</tr>
+<tr>
+<td>Putaran 1</td>
+<td>Menghasilkan dua calon teratas. Lebih dari 50% langsung terpilih</td>
+<td>25(1)a, 25(2)</td>
+</tr>
+<tr>
+<td>Seri di putaran 1</td>
+<td>Pemungutan suara ulang untuk calon yang suaranya sama</td>
+<td>25(3)</td>
+</tr>
+<tr>
+<td>Putaran 2</td>
+<td>Memilih satu dari dua calon</td>
+<td>25(1)b</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Yang belum pasti</h3>
+<ul>
+<li>Catatan tim menyebut SA akan memakai <strong>satu orang tiga suara</strong>. Ini berbeda dari penilaian lima kriteria di Pasal 16. Sediakan keduanya dan beri label "Catatan tim, belum terverifikasi" pada profil tiga suara.</li>
+<li>Peraturan tidak menjelaskan pembulatan bobot Menteri. Berita resmi UGM tentang pemilihan 2017 menyebut 25 suara, yaitu 16 anggota masing-masing 1 suara dan wakil Menteri 9 suara. Pemilihan 2022 juga menghasilkan 25 suara. Sediakan dua cara hitung (§6.2).</li>
+<li>Peraturan tidak mengatur seri di putaran 2. Jangan mengundi pemenang. Tampilkan sebagai "seri, belum diatur".</li>
+<li>Peraturan tidak mengatur seri di batas tiga besar SA. Ikuti aturan simulasi di §6.1.</li>
+<li>Peraturan tidak menyebut apakah anggota SA atau MWA yang mencalonkan diri tetap memilih. Sediakan sakelar per anggota "punya hak suara".</li>
+</ul>
+<h3>4.3 Profil aturan bawaan</h3>
+<pre><code class="language-ts">type ProfilAturan = {
+  id: string; nama: string;
+  status: &quot;peraturan&quot; | &quot;catatan-tim&quot; | &quot;kustom&quot;;
+  sumber: string;
+  sa: {
+    metode: &quot;tiga-suara&quot; | &quot;lima-kriteria&quot;;
+    suaraPerOrang: number;             // 3
+    jumlahLolos: number;               // 3
+    kuorum: { pembilang: 2; penyebut: 3 }; // hadir &gt; 2/3
+    skala: { min: number; maks: number };  // dipakai metode lima-kriteria, label Asumsi
+    bobotKriteria: number[];           // lima angka, bawaan sama besar, label Asumsi
+  };
+  mwa: {
+    persenMenteri: number;             // 35
+    caraBobot: &quot;persen&quot; | &quot;bulat&quot;;
+    dasarSuara: &quot;hadir&quot; | &quot;berhak&quot;;    // lihat §6.2
+    kuorum: { pembilang: 2; penyebut: 3 };
+  };
+};
+</code></pre>
+<p>Sediakan dua profil siap pakai: <strong>"Tiga suara (catatan tim)"</strong> sebagai bawaan dan <strong>"PerMWA 3/2016"</strong> dengan metode lima kriteria.</p>
+<h2 id="bagian-5">5 · Data</h2>
+<h3>5.1 Bentuk Excel sumber</h3>
+<p>Pemilik punya satu berkas <code>.xlsx</code>. Bentuknya seperti di bawah, sudah dicocokkan dengan berkas asli. Nama kolom kandidat berbeda-beda antar-sheet, jadi pengimpor membacanya dari berkas dan <strong>tidak boleh</strong> menanam nama apa pun.</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Isi</th>
+<th>Hal yang perlu ditangani</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Peta MWA UGM</code></td>
+<td>19 anggota. Kolom B–E: nomor, nama, unsur, jabatan atau instansi. Kolom F–H: tanda per kandidat atau kelompok, diisi <code>1</code></td>
+<td>Judul di baris 2. Tanda Menteri berupa rumus <code>=F23*0.33</code>, dan F23 adalah total yang diketik. Satu total kolom juga diketik, bukan rumus. Rektor tanpa tanda. Kolom I hanya berisi catatan teks. Di bawahnya ada <strong>tabel kedua</strong> (lihat bawah)</td>
+</tr>
+<tr>
+<td><code>Peta Dekan</code></td>
+<td>20 fakultas dan sekolah beserta dekan. Kolom E–H: tanda</td>
+<td>Bertumpuk dengan baris Dekan di <code>SA Baru</code>, dengan gaya penulisan unit yang berbeda</td>
+</tr>
+<tr>
+<td><code>SA Baru</code></td>
+<td>90 anggota di baris 3–92. Kolom A nomor, B unit, C jabatan, D–E nama, F–K tanda, L PIC, M catatan</td>
+<td>Judul kolom dibaca dari baris 2 karena baris 1 hanya judul umum yang digabung. B digabung ke bawah per unit. C <strong>tidak</strong> digabung: "Senat" hanya ditulis di baris pertamanya, jadi teruskan nilai terakhir selama masih dalam unit yang sama. Letak nama ditentukan dari isi: bila D berupa angka, nama ada di E, dan bila D berupa teks, nama ada di D. Selain Dekan dan Senat ada satu baris Perwakilan. Enam baris pertama berisi jabatan pimpinan universitas tanpa nama. Kolom H, I, J tidak punya judul dan berwarna kuning, tetapi hanya H yang berisi tanda dan I tersembunyi. Dua sel nama punya komentar dan tiga sel nama berwarna kuning. Baris 93–95 berisi total</td>
+</tr>
+<tr>
+<td><code>Rencana Program …</code> (cari lewat awalan)</td>
+<td>Judul di B2. Baris 3–21 bernomor 1–19. Baris 22–35 tanpa nomor</td>
+<td>Baris tanpa nomor bercampur: program baru, potongan kalimat, dan butir a–d di bawah baris yang berakhiran titik dua. Sebagian teks diawali karakter tak terlihat U+2060</td>
+</tr>
+<tr>
+<td><code>Sheet7</code></td>
+<td>Catatan bebas</td>
+<td><strong>Jangan diimpor.</strong> Tampilkan "dilewati" di laporan impor</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabel kedua di <code>Peta MWA UGM</code></strong> terdiri atas tiga blok bertumpuk mulai baris 25. Setiap blok punya judul bebas, nomor, nama, dan unsur, tanpa kolom kandidat. Satu blok berarti "masih perlu dipastikan". Sebagian anggota tidak tercantum, sebagian nama disingkat, dan Menteri ditulis dengan nama jabatannya.</p>
+<p><strong>Sel gabungan.</strong> exceljs mengulang nilai sel induk di semua sel gabungan. Periksa <code>cell.isMerged</code> dan <code>cell.master</code>, lalu anggap sel anak kosong, kecuali unit yang memang diteruskan ke bawah. Gabungan yang perlu ditiru di data contoh: <code>Peta MWA UGM</code> B22:E23, F23:H23, B25:C25, B31:C31, B42:D42; <code>SA Baru</code> D2:E2, G1:K1, C3:E3 sampai C8:E8, A93:E93 sampai A95:E95, F95:K95, serta kolom B per unit; dan baris total <code>Peta Dekan</code>.</p>
+<p><strong>Baris anggota</strong> adalah baris yang kolom nomornya berisi angka dan letaknya di atas baris total. <strong>Rumus</strong> dibaca dari <code>result</code>. Bila kosong, tampilkan "rumus tanpa hasil", jangan dianggap 0.</p>
+<p>Daftar program juga tersedia sebagai Markdown bernomor. Pengimpor program menerima <code>.xlsx</code> dan <code>.md</code>.</p>
+<h3>5.2 Data sintetis</h3>
+<p>Buat <code>scripts/data-contoh.mts</code> yang menghasilkan <code>contoh/pemetaan-contoh.xlsx</code> dengan bentuk persis §5.1, termasuk semua keanehannya. Pakai nama buatan yang jelas fiktif ("Anggota SA 01", "Kandidat Merah"). Sebaran sikapnya buatan sendiri dengan seed tetap. Rumus ditulis beserta <code>result</code>-nya. Sertakan juga dua gaya penulisan unit, satu pasangan nama dekan yang berbeda, satu nama jabatan, dan dua nama yang disingkat. Semua tes, tangkapan layar, dan demo memakai berkas ini.</p>
+<h3>5.3 Alur impor</h3>
+<ol>
+<li><strong>Pilih berkas.</strong> Berkas dibaca di server lokal dari memori dan tidak disalin ke folder proyek.</li>
+<li><strong>Petakan kolom.</strong> Kolom tanda adalah kolom di sebelah kanan kolom identitas (nomor, unit, jabatan, nama, unsur, instansi) yang berisi minimal satu angka atau rumus di baris anggota. Aplikasi menampilkan huruf kolom, judul, warna judul, dan jumlah isinya. Operator memilih artinya: kandidat tertentu, <em>belum pasti</em>, atau <em>kelompok tanpa kandidat</em>. Kandidat bisa dibuat langsung di sini, dan judul dari sheet berbeda bisa menuju kandidat yang sama. Kolom tanda tanpa judul wajib dipetakan. Kolom kosong atau berisi teks dilaporkan "dilewati". Tiga blok di tabel kedua MWA dipetakan dengan pilihan yang sama, tanpa menebak artinya dari judul. Pemetaan disimpan untuk impor berikutnya.</li>
+<li><strong>Periksa.</strong> Tampilkan laporan sebelum menyimpan (§5.4).</li>
+<li><strong>Simpan.</strong> Impor pertama membuat data. Impor berikutnya menampilkan perbedaan per anggota, dan operator memilih mana yang diterima. Perubahan yang dibuat di aplikasi tidak tertimpa diam-diam.</li>
+</ol>
+<p>Anggota tanpa nama tetap disimpan dengan jabatan sebagai nama tampil dan status "nama belum diisi". Pada impor berikutnya, pimpinan dan Dekan dicocokkan lewat lembaga, unit, dan jabatan. Anggota lain dicocokkan lewat nama tanpa gelar dan unit. Bila tidak pasti, operator memilih "orang yang sama" atau "orang baru". Memperbaiki nama tidak memutus riwayat.</p>
+<p>Kolom L mengisi <code>pic</code>. Isi kolom M dan komentar sel ditampilkan per baris, dan operator memilih mana yang disalin ke <code>catatan</code>. Sel nama berwarna dilaporkan alamatnya saja.</p>
+<p>Tanda pada kolom kandidat menjadi sikap <strong>mendukung (+2)</strong> terhadap kandidat itu dan <strong>netral (0)</strong> terhadap yang lain. Tanda <em>belum pasti</em> menjadi netral terhadap semua. <em>Kelompok tanpa kandidat</em> disimpan sebagai label. Sampai dihubungkan ke seorang kandidat, anggotanya dihitung netral dalam simulasi dan ditampilkan terpisah sebagai "kelompok, kandidat belum jelas".</p>
+<p>Tanda hanya mengisi sikap, tidak mengisi <code>pilihan_sa</code>. Pilihan 1–3 diisi operator dari informasi langsung. Yang belum diketahui berstatus "belum didata". Tampilkan jumlahnya, jangan mengisinya dengan tebakan.</p>
+<h3>5.4 Pemeriksaan saat impor</h3>
+<ul>
+<li>Jumlah anggota per sheet, dibandingkan dengan 90 dan 19.</li>
+<li>Jumlah tanda per kolom, dibandingkan dengan baris total di Excel. Angka lebih dari 0 atau rumus dihitung satu tanda. Tanda Menteri dihitung terpisah. Total yang diketik manual dilaporkan dan tidak dipakai sebagai pembanding.</li>
+<li>Anggota tanpa tanda atau dengan lebih dari satu tanda.</li>
+<li><strong><code>Peta Dekan</code> dan <code>SA Baru</code>:</strong> pasangkan berdasarkan unit setelah awalan "Fakultas" dan singkatan dalam kurung dibuang. Bila unit sama tetapi nama atau sikapnya berbeda, operator memilih mana yang benar. Hasilnya tetap satu orang per unit.</li>
+<li><strong>Dua tabel MWA:</strong> cocokkan berurutan lewat nama persis, nama tanpa gelar, lalu kolom jabatan. Nama yang hanya mirip menjadi usulan. Yang tidak ada di blok mana pun dilaporkan "tidak tercantum", bukan "berbeda". Baris yang tidak cocok tidak dijadikan orang baru tanpa persetujuan operator.</li>
+<li><strong>Orang yang sama di SA dan MWA:</strong> usulkan penggabungan lewat nama tanpa gelar dan lewat jabatan, lalu minta operator memastikan. Rektor ada di kedua lembaga, tetapi di <code>SA Baru</code> hanya tertulis sebagai jabatan.</li>
+<li><strong>Peran khusus:</strong> <code>menteri</code> dan <code>rektor</code> dipastikan operator. Jangan menetapkannya hanya dari kata "rektor", karena kata itu juga muncul pada anggota lain. Data MWA bisa disimpan bila ada tepat satu Menteri dan satu Rektor.</li>
+<li><strong>Bobot Menteri:</strong> bandingkan nilai sel ÷ F23 sebagai persentase dengan <code>persenMenteri</code> di profil aktif.</li>
+</ul>
+<h3>5.5 Tabel</h3>
+<p>SQLite lewat Drizzle, dengan <strong>dua basis data terpisah</strong>:</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Basis data</th>
+<th>Letak</th>
+<th>Dibuka oleh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contoh</td>
+<td><code>data/contoh.db</code>, dibuat dari Excel contoh</td>
+<td><code>npm run dev</code>, <code>npm run demo</code> (hasil build), semua tes, dan tangkapan layar</td>
+</tr>
+<tr>
+<td>Asli</td>
+<td><code>E:\war-room-data\warroom.db</code>, di luar proyek, diatur lewat <code>WARROOM_DATA</code></td>
+<td>Hanya pemilik, lewat <code>warroom.cmd</code> (menjalankan <code>npm run warroom</code>, hasil build) dan <code>periksa-rahasia.cmd</code> (baca saja)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agent tidak pernah menjalankan kedua berkas <code>.cmd</code> itu atau <code>npm run warroom</code>, dan tidak membuka folder data asli. Tes berhenti dengan galat bila jalurnya bukan <code>contoh.db</code>. Setiap layar kecuali <code>/paparan</code> menampilkan "DATA CONTOH" atau "DATA ASLI". Perubahan skema memakai migrasi yang diuji pada <code>contoh.db</code>, dan <code>npm run warroom</code> membuat salinan di folder data asli sebelum migrasi.</p>
+<ul>
+<li><code>orang</code>: id, nama, nama tampil, inisial, kode samaran acak, tampilan avatar (boleh kosong).</li>
+<li><code>keanggotaan</code>: orang, lembaga (<code>SA</code>/<code>MWA</code>), jabatan, unit (SA) atau unsur (MWA), peran khusus (<code>menteri</code>/<code>rektor</code>/<code>ketua</code>/<code>sekretaris</code>/kosong), kelompok (boleh kosong), punya hak suara, peluang hadir (bawaan 100%), nomor kursi, <code>pic</code>, <code>catatan</code>.</li>
+<li><code>kelompok</code> (tampil sebagai <strong>koalisi</strong>): id, nama, warna, paket tiga kandidat berurutan (boleh kosong), dan koalisi yang diikuti bila bergabung.</li>
+<li><code>riwayat_jabatan</code>: orang, kategori (<code>universitas</code>/<code>kementerian</code>/<code>organisasi</code>/<code>lain</code>), jabatan, lembaga, tahun mulai dan selesai (boleh kosong), tautan sumber (wajib), keterangan, sudah diperiksa atau belum.</li>
+<li><code>era_rektor</code>: nama, tahun mulai, tahun selesai, sumber.</li>
+<li><code>kandidat</code>: id, nama, nama pendek, warna, <code>utama</code> (tepat satu), aktif.</li>
+<li><code>sikap</code>: orang, lembaga, kandidat, tingkat (−2 sampai +2), terkunci (hanya untuk +2 atau −2), sumber informasi (<code>langsung</code>/<code>pihak ketiga</code>/<code>perkiraan</code>), tanggal, dicatat oleh. Untuk orang yang duduk di SA dan MWA, sikap berlaku di keduanya secara bawaan. Operator bisa memisahkannya, dan perbedaannya diberi tanda.</li>
+<li><code>pilihan_sa</code>: orang, urutan 1–3, kandidat atau kosong.</li>
+<li><code>riwayat</code>: setiap perubahan sikap, nilai lama dan baru, waktu, alasan, dicatat oleh.</li>
+<li><code>tindak_lanjut</code>: orang, PIC, tujuan, tenggat, status, hasil, program terkait.</li>
+<li><code>program</code>, <code>klaster</code>, <code>program_kriteria</code>, <code>program_unit</code>, <code>program_ketergantungan</code> (§9).</li>
+<li><code>skenario</code>: nama, profil aturan, asumsi, perubahan sikap terhadap data utama, hasil terakhir, seed.</li>
+<li><code>profil_aturan</code>, <code>pemetaan_impor</code>, <code>pengaturan</code>.</li>
+</ul>
+<p>Semua isian bebas (catatan, alasan, tujuan, hasil, label kelompok) dibatasi 280 karakter dengan petunjuk: "Tulis fakta yang relevan untuk pertemuan. Jangan menulis agama, pandangan atau afiliasi politik, kesehatan, urusan pribadi, atau janji imbalan."</p>
+<h2 id="bagian-6">6 · Mesin hitung</h2>
+<p>Fungsi murni di <code>src/lib/mesin/</code>, tanpa React, tanpa basis data, dan tanpa <code>Math.random</code>. Semua keacakan memakai pembangkit berseed.</p>
+<p>Setiap percobaan punya aliran acak sendiri yang diturunkan dari seed dan nomor percobaan. Kehadiran, guncangan, dan galat setiap pasangan anggota–kandidat selalu diambil dalam urutan tetap, walaupun anggota absen atau pilihannya sudah didata. Pemungutan ulang memakai aliran terpisah. Dengan begitu, mengubah satu anggota tidak menggeser angka acak anggota lain.</p>
+<h3>6.1 Tahap SA</h3>
+<p><strong>Metode tiga suara.</strong> Setiap anggota yang hadir memberi satu suara kepada tiga kandidat berbeda. Tiga perolehan tertinggi lolos.</p>
+<p>Ambang aman, yaitu jumlah suara yang pasti lolos apa pun pilihan orang lain:</p>
+<pre><code>ambang(n, v, s) = floor(v × n / (s + 1)) + 1
+n = pemilih yang hadir, v = suara per orang, s = jumlah yang lolos
+</code></pre>
+<p>Rumus ini berlaku bila kandidat lebih dari <code>s</code>. Bila hasilnya lebih dari <code>n</code>, tampilkan "tidak ada ambang aman". Sebut "ambang aman", bukan "syarat menang", karena kandidat bisa lolos dengan suara lebih sedikit.</p>
+<p><strong>Kepastian lolos saat sebagian suara sudah diketahui.</strong> Kandidat pasti lolos bila tiga lawan mustahil sama-sama menyamai suaranya. Untuk setiap lawan, hitung kekurangannya. Lawan yang kekurangannya melebihi jumlah anggota yang masih bisa memberinya suara diabaikan. Bila lawan tersisa kurang dari tiga, atau jumlah tiga kekurangan terkecil melebihi sisa suara, hasilnya "pasti lolos". Syarat ini cukup tetapi tidak perlu, jadi selain itu tulis "belum pasti". Tanpa suara yang diketahui dan 90 hadir, suara yang dibutuhkan harus 68.</p>
+<p><strong>Metode lima kriteria.</strong> Setiap anggota menilai setiap kandidat pada lima kriteria. Skor kandidat adalah rata-rata berbobot dari semua anggota yang hadir. Skala dan bobot berlabel Asumsi karena ditentukan rapat pleno SA. Dalam simulasi, nilai seseorang berasal dari tingkat sikapnya melalui tabel yang bisa diubah (bawaan: −2 → 20%, −1 → 40%, 0 → 60%, +1 → 75%, +2 → 90% dari rentang skala) ditambah galat acak dengan simpangan baku 8% dari rentang, lalu dipotong pada batas skala. Galat 8% diambil terpisah untuk setiap anggota, kandidat, dan kriteria. Kedua guncangan di §6.4 ikut ditambahkan dengan simpangan baku σ × 20% dari rentang. Sikap terkunci memakai nilai tabel tanpa galat pribadi. <code>pilihan_sa</code> tidak dipakai pada metode ini.</p>
+<p><strong>Seri di batas tiga besar.</strong> Sisa kursi diundi berseed di antara kandidat yang seri supaya percobaan bisa lanjut ke MWA (label Asumsi). Undian memakai satu angka acak per kandidat per percobaan. Tampilkan juga berapa persen percobaan yang memerlukan undian.</p>
+<p><strong>Tiga kandidat atau kurang.</strong> Tahap SA dilewati dan semuanya lolos (Pasal 17(2)). Tampilkan "ditetapkan tanpa seleksi" sebagai pengganti peluang, dan sembunyikan ambang.</p>
+<h3>6.2 Tahap MWA</h3>
+<p><code>n</code> adalah jumlah anggota yang memilih selain Menteri. Pakai bilangan bulat supaya batas 50% tidak rusak oleh pembulatan pecahan.</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Bobot anggota lain</th>
+<th>Bobot Menteri</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>persen</code> (bawaan, Pasal 23)</td>
+<td>65</td>
+<td>35 × n</td>
+<td>100 × n</td>
+</tr>
+<tr>
+<td><code>bulat</code> (cocok dengan 25 suara pada 2017)</td>
+<td>1</td>
+<td>pembulatan terdekat dari n × 35/65</td>
+<td>n + bobot Menteri</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk <code>persenMenteri = p</code>, gantikan 35 dengan p dan 65 dengan 100 − p. Bila Menteri atau wakilnya tidak memilih, semua anggota lain berbobot sama dan bobot Menteri 0.</p>
+<p>Bawaan memakai <code>n</code> dari anggota yang <strong>hadir</strong>. Ini tafsir dari Pasal 24(1) dan angka 2017, jadi beri label "Tafsir". Sediakan sakelar untuk memakai seluruh anggota yang berhak. Pada pilihan itu, bobot orang yang absen hangus dan mayoritas dihitung dari suara yang masuk.</p>
+<p>Kuorum menghitung semua anggota yang hadir, termasuk Rektor. Bobot dan mayoritas hanya menghitung pemilih.</p>
+<p><strong>Alur putaran:</strong></p>
+<ol>
+<li>Bila ada calon dengan <code>2 × suara &gt; total suara masuk</code>, ia terpilih.</li>
+<li>Bila tidak, dua teratas maju. Seri yang menentukan siapa masuk dua besar diselesaikan dengan pemungutan suara ulang antara yang seri. Pemungutan ulang ini hanya menentukan siapa yang maju, jadi suara di atas 50% di sini belum membuat calon terpilih. Bila ketiganya seri, putaran 1 diulang seluruhnya (label Tafsir).</li>
+<li>Putaran 2 memilih suara terbanyak. Seri ditampilkan "seri, belum diatur".</li>
+</ol>
+<p>Dengan dua calon, putaran 1 langsung menentukan, dan seri diselesaikan dengan pemungutan ulang. Dengan satu calon, tampilkan "calon tunggal, belum diatur" tanpa simulasi. Tanpa kandidat aktif, tampilkan keadaan kosong.</p>
+<p><strong>Koalisi pemenang.</strong> Hitung dan tampilkan jumlah minimal anggota yang diperlukan dengan dan tanpa Menteri. Tampilkan juga persentasenya, karena beberapa kombinasi menang atau kalah dengan selisih di bawah 1%.</p>
+<h3>6.3 Nilai acuan wajib</h3>
+<p>Semua nilai di bawah sudah dihitung dengan skrip terpisah. Jadikan tes.</p>
+<p><strong>Ambang aman SA (v = 3, s = 3):</strong></p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Hadir</th>
+<th>Total suara</th>
+<th>Ambang aman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90</td>
+<td>270</td>
+<td>68</td>
+</tr>
+<tr>
+<td>80</td>
+<td>240</td>
+<td>61</td>
+</tr>
+<tr>
+<td>61</td>
+<td>183</td>
+<td>46</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nilai uji tambahan: n = 90, v = 2, s = 3 menghasilkan 46.</p>
+<p>Kuorum: 61 dari 90 anggota SA, 13 dari 19 anggota MWA.</p>
+<p><strong>Koalisi MWA:</strong></p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>n</th>
+<th>Bobot Menteri / total</th>
+<th>Dengan Menteri</th>
+<th>Tanpa Menteri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>persen</td>
+<td>17</td>
+<td>595 / 1700</td>
+<td>4 (50,29%); 3 kalah (46,47%)</td>
+<td>14; 13 kalah (49,71%)</td>
+</tr>
+<tr>
+<td>persen</td>
+<td>16</td>
+<td>560 / 1600</td>
+<td>4 (51,25%); 3 kalah (47,19%)</td>
+<td>13; 12 kalah (48,75%)</td>
+</tr>
+<tr>
+<td>persen</td>
+<td>15</td>
+<td>525 / 1500</td>
+<td>4 (52,33%); 3 kalah (48,00%)</td>
+<td>12; 11 kalah (47,67%)</td>
+</tr>
+<tr>
+<td>bulat</td>
+<td>17</td>
+<td>9 / 26</td>
+<td>5 (53,85%); <strong>4 seri (50,00%)</strong></td>
+<td>14; <strong>13 seri (50,00%)</strong></td>
+</tr>
+<tr>
+<td>bulat</td>
+<td>16</td>
+<td>9 / 25</td>
+<td>4 (52,00%); 3 kalah (48,00%)</td>
+<td>13; 12 kalah (48,00%)</td>
+</tr>
+<tr>
+<td>bulat</td>
+<td>15</td>
+<td>8 / 23</td>
+<td>4 (52,17%); 3 kalah (47,83%)</td>
+<td>12; 11 kalah (47,83%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Dengan Menteri" adalah jumlah anggota lain yang dibutuhkan selain Menteri. Kolom "Tanpa Menteri" berarti Menteri memilih calon lain.</p>
+<p>Bila Menteri tidak memilih sama sekali: n = 17 perlu 9; n = 16 perlu 9, dan 8 seri; n = 15 perlu 8.</p>
+<p><strong>Alur putaran, dari pemilihan 2017 (cara bulat, total 25):</strong> putaran 1 menghasilkan 11, 7, 7. Dua calon yang seri dipilih ulang dengan hasil 13 dan 12. Putaran akhir menghasilkan 15 dan 10. Mesin harus menghasilkan urutan keputusan yang sama dari masukan ini.</p>
+<h3>6.4 Simulasi peluang</h3>
+<p>Model utilitas di bawah dipakai untuk SA metode tiga suara dan untuk MWA. SA metode lima kriteria memakai model nilai di §6.1, lalu tiga nama yang lolos diteruskan ke model MWA.</p>
+<ol>
+<li>Setiap tingkat sikap punya bobot dasar yang bisa diubah: +2 → 20, +1 → 4, 0 → 1, −1 → 0,25, −2 → 0,05. Sikap terkunci +2 memakai 200 dan terkunci −2 memakai 0,005. Semua berlabel Asumsi.</li>
+<li>Untuk setiap anggota dan kandidat, <code>utilitas = ln(bobot) + galat Gumbel(0,1) + guncangan umum + guncangan unit</code>.</li>
+<li>Kedua guncangan diambil sekali per percobaan dari distribusi normal. <strong>Guncangan umum</strong> per kandidat berlaku untuk semua anggota SA dan MWA (<code>σ_umum</code>, bawaan 0,5). <strong>Guncangan unit</strong> per pasangan unit–kandidat membuat anggota satu unit cenderung bergerak bersama (<code>σ_unit</code>, bawaan 0,5). Di MWA, unsur dipakai sebagai unit. Orang di dua lembaga memakai unit SA-nya di kedua tahap. Keduanya berlabel Asumsi. Tanpa guncangan umum, simulasi terlalu percaya diri karena salah perkiraan yang searah tidak terwakili.</li>
+<li>Urutan utilitas menjadi urutan pilihan. SA memakai tiga teratas. MWA putaran 1 memakai yang tertinggi di antara calon yang lolos SA, dan putaran 2 yang lebih tinggi di antara dua calon tersisa.</li>
+<li>Pilihan SA yang sudah didata mengalahkan hasil acak. Urutan yang masih kosong diisi dari utilitas tertinggi di antara kandidat yang belum terpakai. Bila sikap dan pilihan yang didata bertentangan, tampilkan peringatan.</li>
+<li>Kehadiran diambil dari peluang hadir. Bila kuorum tidak tercapai, percobaan tetap dihitung karena rapat sah setelah penundaan, dan jumlah kejadiannya dilaporkan.</li>
+<li>Pada pemungutan ulang di putaran 1 MWA, galat diambil ulang, paling banyak lima kali. Galat baru hanya berlaku untuk pemungutan ulang itu, dan putaran 2 memakai utilitas awal. Bila masih seri, atau putaran 2 seri, percobaan dicatat "seri tidak terselesaikan". Percobaan itu tetap masuk penyebut dan tidak dihitung menang.</li>
+</ol>
+<p>Peluang terpilih dihitung <strong>berantai</strong>: kandidat harus lolos SA dulu, lalu menang di MWA melawan dua lawan yang lolos pada percobaan yang sama. Tampilkan tiga angka: peluang lolos SA, peluang menang MWA bila lolos, dan peluang keseluruhan.</p>
+<p>Bawaan 10.000 percobaan di Web Worker. Tampilkan galat Monte Carlo (<code>√(p(1−p)/N)</code>) dan persentase "seri tidak terselesaikan". Bulatkan peluang ke persen utuh, tetapi tulis "&lt;1%" dan "&gt;99%" di ujungnya. Hasil simulasi tidak pernah ditampilkan sebagai 0% atau 100%. Untuk "menang MWA bila lolos", N adalah jumlah percobaan yang lolos SA. Bila kurang dari 200, tampilkan "data percobaan terlalu sedikit".</p>
+<p><strong>Putar ulang.</strong> Sediakan <code>putarUlang(seed, nomorPercobaan)</code> yang mengembalikan jejak satu percobaan: siapa yang hadir, pilihan setiap anggota di setiap putaran dan pemungutan ulang, serta hasilnya. Hasilnya harus sama dengan percobaan bernomor sama di simulasi massal. "Hasil paling umum" berarti gabungan tiga nama yang lolos dan pemenang MWA yang paling sering muncul, diwakili percobaan bernomor terkecil dengan gabungan itu.</p>
+<h3>6.5 Pengaruh per anggota</h3>
+<p>Untuk setiap anggota, hitung kenaikan <strong>peluang keseluruhan</strong> kandidat utama bila sikapnya naik satu tingkat. Pakai angka acak yang sama untuk kedua keadaan, dan hitung ulang hanya suara anggota itu supaya cepat. Untuk orang yang duduk di dua lembaga, sikap dinaikkan di keduanya dan hasilnya satu baris. Tampilkan juga kenaikan peluang lolos SA atau menang MWA sesuai lembaganya.</p>
+<p>Hasilnya menjadi urutan <strong>prioritas silaturahmi</strong>. Anggota yang sudah +2, terkunci, atau ketiga pilihannya sudah didata tampil di daftar terpisah "dijaga". Anggota tanpa hak suara tidak dihitung.</p>
+<p>Galat beda dihitung dari pasangan percobaan: simpangan baku selisih per percobaan dibagi √N. Beda yang kurang dari dua kali galat itu ditandai "tidak terbedakan". Perhitungan ini berjalan di latar setelah peluang utama tampil.</p>
+<h3>6.6 Sifat yang harus selalu benar</h3>
+<ul>
+<li>Pada metode tiga suara, total suara SA sama dengan 3 × jumlah pemilih yang hadir, dan tidak ada kandidat menerima lebih dari satu suara per orang.</li>
+<li>Total bobot MWA di setiap putaran sama dengan jumlah bobot anggota yang benar-benar memilih. Nilainya sama dengan tabel §6.2 bila Menteri memilih dan tidak ada bobot yang hangus.</li>
+<li>Kandidat dengan suara ≥ ambang aman selalu lolos (uji dengan ribuan susunan suara acak).</li>
+<li>Menaikkan sikap terhadap satu kandidat tidak pernah menurunkan peluang lolos SA kandidat itu pada seed yang sama.</li>
+<li>Tujuh kandidat dengan sikap netral semua dan kedua σ = 0 memberi peluang lolos sekitar 3/7 setelah seri diundi.</li>
+<li>Rektor tidak pernah menyumbang suara di MWA.</li>
+<li>Seed yang sama menghasilkan angka yang sama persis.</li>
+<li>Nol sampai empat kandidat aktif tidak menimbulkan galat dan mengikuti aturan §6.1 dan §6.2.</li>
+</ul>
+<h2 id="bagian-7">7 · Layar</h2>
+<p>Navigasi kiri dengan tujuh menu. Setiap layar kecuali <code>/paparan</code> menampilkan penanda "Dokumen internal tim · simulasi", waktu data terakhir diubah, profil aturan aktif, dan skenario aktif.</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Rute</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code> <strong>Ringkasan</strong></td>
+<td>Alur Bakal calon → SA → 3 nama → MWA → Rektor. Tiga peluang dari §6.4, posisi terhadap ambang, lima prioritas teratas, dan tenggat terdekat</td>
+</tr>
+<tr>
+<td><code>/senat</code> <strong>Senat Akademik</strong></td>
+<td>Peta 90 anggota per unit</td>
+</tr>
+<tr>
+<td><code>/mwa</code> <strong>Majelis Wali Amanat</strong></td>
+<td>Peta 19 anggota dengan ukuran sesuai bobot suara</td>
+</tr>
+<tr>
+<td><code>/simulasi</code> <strong>Simulasi</strong></td>
+<td>Skenario dan perbandingan</td>
+</tr>
+<tr>
+<td><code>/ruang</code> <strong>Ruang Rapat 3D</strong></td>
+<td>§8</td>
+</tr>
+<tr>
+<td><code>/program</code> <strong>Program</strong></td>
+<td>§9</td>
+</tr>
+<tr>
+<td><code>/data</code> <strong>Data dan Aturan</strong></td>
+<td>Impor, kandidat, profil aturan, asumsi, cadangan</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.1 Peta Senat Akademik</h3>
+<ul>
+<li>Tampilan utama berupa petak per unit. Setiap anggota satu titik, dengan warna kandidat yang paling didukung, dan arsiran untuk belum pasti. Klik membuka panel anggota.</li>
+<li>Bilah <strong>pilihan pertama</strong> per kandidat, tanpa garis ambang. Sumbernya <code>pilihan_sa</code> urutan 1. Bila kosong, pakai satu-satunya kandidat dengan sikap positif tertinggi dan beri label "dari sikap". Selain itu anggota dihitung belum pasti.</li>
+<li>Bilah <strong>perkiraan total suara</strong> dari simulasi (median dan rentang 80%), dengan garis ambang aman sesuai jumlah hadir. Kedua bilah dipisah karena ambang berlaku untuk total suara, bukan untuk pilihan pertama. Pakai aturan yang sama di Ringkasan.</li>
+<li><strong>Kelengkapan pilihan ke-2 dan ke-3</strong> ("12 dari 90 sudah didata").</li>
+<li>Bila profil aktif memakai lima kriteria, kedua bilah diganti skor rata-rata per kandidat beserta jaraknya ke peringkat ketiga dan keempat. Ambang dan kelengkapan pilihan disembunyikan.</li>
+<li><strong>Penghitung tiga suara.</strong> Operator memilih kandidat, lalu menandai anggota atau satu unit sekaligus yang diasumsikan memberinya suara, paling banyak tiga kandidat per orang. Tampilkan peringkat, garis batas tiga besar, sisa suara, dan jumlah suara tambahan yang menjamin kandidat utama lolos. Penandaan ini tersimpan sebagai skenario dan tidak mengubah data utama. Contoh perilakunya ada di <code>docs/PROMPT.html</code>, bagian "Hitung suara Senat Akademik".</li>
+<li>Filter: unit, sikap, PIC, belum ada PIC, tanpa kontak dalam 14 hari.</li>
+<li>Tampilan tabel untuk mengisi cepat dengan papan ketik.</li>
+</ul>
+<h3>7.2 Peta MWA</h3>
+<ul>
+<li>Diagram setengah lingkaran dengan lebar busur sesuai bobot. Menteri terlihat jelas sebagai satu busur 35%. Rektor ditampilkan terpisah dengan label "tanpa hak suara".</li>
+<li>Panel <strong>Jalan menuju menang</strong>: jumlah minimal anggota dengan dan tanpa Menteri, yang sudah mendukung, dan kekurangannya.</li>
+<li>Operator bisa menandai siapa yang diasumsikan mendukung dan melihat apakah kombinasi itu cukup pada kedua cara bobot. Bila hasil kedua cara berbeda, tampilkan peringatan.</li>
+<li>Pemilih tiga nama yang lolos dari SA, atau pakai hasil simulasi SA.</li>
+</ul>
+<h3>7.3 Panel anggota</h3>
+<p>Nama, jabatan, unit, lembaga, sikap terhadap setiap kandidat, pilihan 1–3 untuk SA, sumber informasi, riwayat, PIC, tindak lanjut berikutnya, pengaruh terhadap peluang, dan sampai tiga program yang relevan dengan unitnya. Bila relevansi belum diisi, tampilkan "belum ada program yang ditandai untuk unit ini".</p>
+<p><strong>Latar belakang.</strong> Panel yang sama dipakai untuk kandidat, anggota SA, dan anggota MWA: foto, nama lengkap, fakultas asal, bidang, lalu lima bagian:</p>
+<ol>
+<li>Muhammadiyah, termasuk organisasi otonom dan perguruan tingginya.</li>
+<li>Nahdlatul Ulama, termasuk badan otonom dan lembaganya.</li>
+<li>Kementerian dan lembaga negara.</li>
+<li>Jabatan di universitas. Nama rektor yang menjabat saat itu dihitung dari tahun jabatan dan tabel <code>era_rektor</code>, bukan diketik. Bila tahunnya kosong, era tidak ditampilkan.</li>
+<li>Organisasi lain dan jabatan lain.</li>
+</ol>
+<ul>
+<li>Isinya hanya <strong>jabatan yang diumumkan secara terbuka dan punya tautan sumber</strong>. Jangan menyimpulkan afiliasi dari nama, gelar, sekolah, kehadiran di acara, atau kedekatan. Bila tidak ada, tulis "Tidak ditemukan jabatan yang diumumkan secara terbuka", dan jelaskan bahwa itu bukan bukti tidak ada.</li>
+<li>Latar belakang tidak pernah mengubah sikap, koalisi, atau peluang secara otomatis.</li>
+<li>Foto dipasang tim dari berkas di laptop, dipotong persegi, dan disimpan lokal. Tanpa foto, tampilkan inisial.</li>
+<li>"Samarkan nama" juga menyembunyikan foto dan seluruh latar belakang.</li>
+</ul>
+<p><strong>Halaman Anggota.</strong> Daftar seluruh anggota disusun per fakultas di SA dan per kategori di MWA:</p>
+<ul>
+<li>Setiap fakultas punya warna tetap dan gambar gedungnya sendiri, dibuat dari data tapak yang sama dengan peta kampus. Kategori MWA memakai ikon.</li>
+<li>Deretan ubin di atas menyaring satu fakultas. Setiap kartu fakultas berisi jumlah anggota, bilah pembagian koalisi, dan berapa yang memilih kandidat utama. Yang dihitung hanya anggota yang hadir.</li>
+<li>Ada pilihan Kartu dan Tabel. Koalisi, tiga pilihan, dan kehadiran bisa diubah langsung di keduanya.</li>
+<li>Warna fakultas tidak boleh sama dengan kuning milik kandidat utama, dan teks di atasnya punya kontras minimal 4,5:1.</li>
+</ul>
+<h3>7.3.1 Kandidat dan koalisi</h3>
+<ul>
+<li>Operator bisa menambah, mengubah, menonaktifkan, dan menghapus kandidat, atau mengambilnya dari daftar anggota. Menghapus kandidat membersihkan semua suaranya dan bisa diurungkan. Warna kandidat lain tidak berubah.</li>
+<li>Operator bisa membuat koalisi, memberinya paket tiga kandidat, dan memasukkan anggota SA maupun MWA satu per satu, lewat klik avatar, atau banyak sekaligus dari tabel.</li>
+<li>Anggota memakai paket koalisinya. Pilihan pribadi mengalahkan paket. Satu orang tidak bisa memberi dua suara kepada kandidat yang sama.</li>
+<li>Koalisi bisa bergabung dengan koalisi lain dan memakai paket tujuannya. Rantai yang melingkar tidak boleh membuat hitungan macet.</li>
+<li>Di SA, tampilkan untuk setiap kandidat: jumlah suara, <strong>persen anggota</strong> (suara dibagi anggota hadir), <strong>persen suara</strong> (suara dibagi seluruh suara yang sudah ditentukan), rincian sebagai pilihan 1, 2, dan 3, serta asalnya per koalisi dan per unit.</li>
+<li>Di MWA, urutan pilihan menentukan suara di putaran 2. Suara yang belum ditentukan tidak boleh dianggap abstain, jadi hasilnya "belum pasti".</li>
+<li><strong>Uji koalisi</strong>: semua kemungkinan dua kelompok bergabung, termasuk kelompok belum pasti. Mencoba satu gabungan tidak mengubah data sampai tombol Terapkan ditekan. Halamannya berisi, berurutan:
+  1. satu kalimat kesimpulan,
+  2. bagan alur enam langkah: koalisi bergabung, suara di Senat, tiga besar, putaran 1 MWA, putaran 2, rektor terpilih. Langkah yang berubah ditandai, termasuk bila hanya susunan tiga namanya yang berubah,
+  3. diagram aliran suara dari koalisi ke kandidat,
+  4. kotak silang "siapa bergabung dengan siapa",
+  5. grafik sebelum dan sesudah dengan garis ambang aman,
+  6. peringkat semua gabungan, dan
+  7. perbandingan skenario tersimpan.
+  Semua angka diambil dari mesin hitung yang sama, dan tersedia tabel sebagai pengganti gambar.</li>
+</ul>
+<p><strong>Mengubah data di aplikasi.</strong> Operator bisa menambah, mengubah, dan menghapus anggota, mengganti nama unit, memilih gedungnya, dan menulis informasi terbaru per unit. Semua tampilan membaca satu sumber data, jadi perubahan langsung berlaku di ruang rapat, peta, tabel, dan hitungan, serta bisa diurungkan.</p>
+<ul>
+<li>Nomor anggota yang dihapus tidak dipakai lagi, supaya fotonya tidak menempel ke orang lain.</li>
+<li>Kursi Menteri dan Rektor tidak bisa dihapus, hanya diganti orangnya, karena bobot suaranya melekat pada kursi itu.</li>
+<li>Bila aplikasi terbuka di dua tab, tab yang datanya lama ditolak saat menyimpan dan diminta memuat ulang.</li>
+</ul>
+<p>Bila folder <code>aplikasi/</code> ikut disalin ke proyek ini, isinya purwarupa yang sudah berjalan untuk bagian ini. Pakai <code>mesin.js</code> dan <code>uji.mjs</code> sebagai acuan perilaku, <code>tiga.js</code> (mesin Three.js), <code>ruang.js</code>, <code>suara.js</code> (susunan per calon), <code>avatar.js</code>, <code>kampus.js</code>, dan <code>ikon.js</code> sebagai acuan tampilan 3D, <code>laman-anggota.js</code> dan <code>laman-uji.js</code> sebagai acuan halaman, dan jangan membuka <code>aplikasi/data/</code>.</p>
+<h3>7.4 Simulasi</h3>
+<ul>
+<li>Skenario menyimpan perbedaan terhadap data utama tanpa mengubah data itu.</li>
+<li>Pengaturan: kehadiran, sikap per kelompok ("semua yang belum pasti di unit ini bergeser +1"), posisi Menteri, daftar kandidat, <code>σ_umum</code>, <code>σ_unit</code>, dan bobot sikap.</li>
+<li>Bandingkan sampai tiga skenario berdampingan, selalu dengan data utama sebagai pembanding.</li>
+<li>Sediakan tiga skenario awal: <em>Data sekarang</em>, <em>Belum pasti condong ke lawan terkuat</em>, dan <em>Menteri memilih lawan</em>.</li>
+<li>Hasil: grafik sebaran suara, tiga peluang, kombinasi tiga nama yang paling sering lolos, dan daftar pengaruh.</li>
+</ul>
+<h3>7.5 Prioritas suara</h3>
+<p>Satu layar yang menjawab "di mana suara kandidat utama masih bisa bertambah". Semua angka berasal dari mesin hitung, tanpa menebak peluang perorangan.</p>
+<ul>
+<li><strong>Per koalisi</strong>: tambahan suara SA dan persen MWA bila kandidat utama masuk ke paket koalisi itu, hasil akhirnya, dan nama yang tergeser.</li>
+<li><strong>Per unit SA</strong>: jumlah anggota yang sudah memilih, yang masih punya pilihan kosong, dan yang pilihannya sudah penuh dengan calon lain. Ketiganya harus berjumlah sama dengan anggota hadir.</li>
+<li><strong>Per anggota MWA</strong>: bobot suara dan arah suaranya sekarang. Rektor tidak ikut karena tidak punya hak suara.</li>
+</ul>
+<h3>7.6 Tindak lanjut</h3>
+<p>Daftar kerja di Ringkasan dan panel anggota: siapa menemui siapa, tujuannya, program yang dibawa, tenggat, dan hasil.</p>
+<p>Bisa dicetak per PIC. Cetakan hanya memuat nama, unit, tujuan pertemuan, program yang dibawa, dan tenggat untuk anggota yang menjadi tugas PIC itu. Sikap terhadap kandidat mana pun, pilihan 1–3, hasil, sumber informasi, pengaruh, dan catatan tidak ikut tercetak. Beri nama PIC, tanggal cetak, dan tulisan "Jangan difoto atau diteruskan". Cetakan skenario hanya memuat angka gabungan.</p>
+<h2 id="bagian-8">8 · Ruang rapat 3D</h2>
+<p>Acuan: <code>docs/acuan/ruang-rapat.webp</code>. Tiru suasana dan tata ruangnya, bukan orangnya.</p>
+<h3>8.1 Ruangan</h3>
+<ul>
+<li>Ruangnya lapang: Senat sekitar 48 x 30 satuan, MWA sekitar 32 x 24 satuan, dengan lorong yang cukup lebar untuk melihat setiap orang dari dekat.</li>
+<li>Tata ruang mengikuti foto acuan, tetapi warnanya biru petrol supaya foto anggota dan warna koalisi menonjol.</li>
+<li>Lantai kayu yang sedikit memantul, dengan lambang matahari emas di tengah.</li>
+<li>Dinding depan: panel gelap, lambang burung emas yang disederhanakan, dan tulisan ruang yang bisa diubah di pengaturan.</li>
+<li>Dinding kanan: dua baris bingkai potret. Isi bingkai berupa siluet polos, bukan wajah.</li>
+<li>Meja berbentuk U dengan taplak krem dan rumbai terakota, kursi kayu berlapis kulit cokelat, mikrofon meja, map, botol air, dan rangkaian bunga di tengah.</li>
+<li>Dua bendera di sisi kanan: biru dan kuning, tanpa lambang.</li>
+</ul>
+<h3>8.2 Dua susunan tempat duduk</h3>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Kursi</th>
+<th>Susunan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MWA</td>
+<td>19</td>
+<td>Satu lapis di sisi luar meja U, dikelompokkan per kategori: Guru Besar, Non Guru Besar, Alumni, Tokoh Masyarakat, dan unsur lain. Menteri di tengah deret depan dengan tanda emas. Rektor redup dan bertuliskan "tidak memilih". Jangan menulis persentase bobot di samping nama orang</td>
+</tr>
+<tr>
+<td>SA</td>
+<td>90</td>
+<td>Tiga lapis U bertingkat dengan jarak antarbaris 1,65 m, satu blok per delegasi fakultas, dengan hologram transparan gedung fakultas itu di belakang barisnya. Hologram diseret ke kartu koalisi untuk memindahkan seluruh fakultas. Dilepas di tempat lain berarti batal dan gedungnya kembali. Hanya lapis pertama yang bermeja. Ruangan melebar dan memanjang otomatis agar muat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Posisi kursi dihitung oleh fungsi murni <code>susunKursi(mode, anggota)</code> yang mengembalikan posisi dan arah. Tes: jumlah kursi tepat, jarak antarkursi ≥ 0,7 m, semua menghadap ke dalam, dan tidak ada yang bertabrakan dengan meja atau dinding. Operator bisa menukar kursi, dan susunannya tersimpan.</p>
+<p>Sediakan podium untuk kandidat yang memaparkan.</p>
+<h3>8.3 Avatar</h3>
+<ul>
+<li>Figur setengah realistis: kepala berwajah sederhana, rambut, tangan, jas berkerah, kemeja, dan dasi, dalam pose duduk dan berdiri. Paling banyak 2.600 segitiga per orang. Warna kulit dan rambut dipilih dari <code>id</code> secara tetap, bukan ditebak dari data orangnya.</li>
+<li>Jangan menebak jenis kelamin, usia, atau agama dari nama. Rupa avatar (rambut pendek, rambut panjang, kerudung, atau peci) hanya diatur manual oleh operator, untuk anggota maupun kandidat.</li>
+<li>Foto melayang di atas kepala bila tim sudah memasangnya, selain itu inisial. Warna jas mengikuti koalisi, dan titik di atas kepala menunjukkan kandidat yang dipilih: tiga di SA, satu di MWA.</li>
+<li>Kandidat berdiri di panggung depan. Tinggi panggungnya mengikuti jumlah suara.</li>
+<li>Papan nama berisi inisial, di meja atau di sandaran kursi bagi yang tidak bermeja. Nama lengkap muncul saat ditunjuk.</li>
+<li>Warna sikap tampil sebagai cincin di lantai dan pin kecil, disertai bentuk berbeda per kandidat supaya tidak hanya mengandalkan warna.</li>
+<li>Menteri diberi cincin lebih besar sesuai bobot. Rektor diberi cincin abu-abu bertanda "tanpa hak suara".</li>
+<li>Animasi ringan selama sidang: bernapas, menoleh ke pembicara, dan mengangkat kartu suara.</li>
+</ul>
+<h3>8.4 Simulasi pemungutan suara</h3>
+<p>Tombol <strong>Jalankan sidang</strong> memutar satu percobaan lewat <code>putarUlang</code> (§6.4) langkah demi langkah:</p>
+<ol>
+<li>Anggota yang hadir muncul di kursinya, tanpa animasi berjalan. Kursi yang absen kosong.</li>
+<li>Kandidat bergiliran ke podium. Saat kandidat utama tampil, layar dinding menampilkan judul programnya. Untuk kandidat lain, hanya namanya.</li>
+<li>Anggota mengangkat kartu: tiga pada SA, satu pada MWA. Pada metode lima kriteria, anggota mengangkat satu lembar penilaian.</li>
+<li>Papan hitung di dinding depan bertambah sesuai bobot, dengan garis ambang atau garis 50%. Pada metode lima kriteria, papan menampilkan skor rata-rata tanpa garis.</li>
+<li>Hasil putaran, pemungutan ulang, atau putaran 2, lalu hasil akhir.</li>
+</ol>
+<p>Kontrol: putar, jeda, maju selangkah, kecepatan 1×/2×/4×, ulangi dengan percobaan lain, dan pilih "hasil paling umum". Teks tetap di layar: <strong>"Ilustrasi satu kemungkinan. Pemungutan suara sebenarnya bersifat rahasia."</strong></p>
+<p>Purwarupa punya versi sederhananya, <strong>Putar penghitungan</strong>: suara dari data sekarang dibuka satu per satu menurut urutan duduk, panggung kandidat naik, dan hasil akhirnya harus sama persis dengan panel hasil. Di MWA, putaran 2 berjalan otomatis bila tidak ada yang melewati 50% dan semua suara sudah ditentukan.</p>
+<h3>8.5 Kamera dan interaksi</h3>
+<ul>
+<li>Kamera bergerak bebas seperti di peta kampus: seret untuk menggeser, klik kanan atau Shift + seret untuk memutar, roda untuk memperbesar ke arah yang ditunjuk. Kamera tidak boleh menembus dinding depan.</li>
+<li>Gedung atau orang diangkat dengan menahannya sebentar, supaya menggeser pandangan tidak memindahkan siapa pun.</li>
+<li>Sudut siap pakai: Pintu masuk (seperti foto acuan), Kepala meja, Podium, Dari atas.</li>
+<li>Klik avatar membuka panel anggota §7.3. Ubah sikap di panel, dan cincinnya langsung berubah.</li>
+<li>Filter meredupkan avatar yang tidak cocok, misalnya "tampilkan yang belum pasti".</li>
+</ul>
+<h3>8.5.1 Susunan per calon</h3>
+<p>Tampilan kedua di ruang Senat dan MWA. Setiap kandidat berdiri di pelatarannya sendiri, dan anggota yang memilihnya berkumpul di depannya. Ada pelataran "Belum ditentukan", dan di MWA pelataran "Rektor, tidak memilih".</p>
+<ul>
+<li>Di SA tersedia pilihan pertama, kedua, atau ketiga. Di MWA yang dipakai suara putaran 1 dengan tiga nama saat ini.</li>
+<li>Pilihan diubah dengan menyeret orangnya ke pelataran atau kartu kandidat lain, atau dengan alat "Beri suara". Di MWA alat itu hanya menawarkan tiga nama yang lolos.</li>
+<li>Melepas orang di kandidat yang sama, atau menahannya tanpa memindahkan, tidak mengubah apa pun, sehingga orang itu tetap mengikuti paket koalisinya.</li>
+<li>Warna jas tetap menunjukkan koalisi, jadi terlihat koalisi mana yang suaranya terpecah.</li>
+<li>Perubahan langsung berlaku di semua tampilan dan bisa diurungkan.</li>
+</ul>
+<h3>8.6 Kinerja dan alternatif</h3>
+<ul>
+<li>Pakai <code>InstancedMesh</code> untuk avatar, kursi, dan bingkai. Susun avatar dari beberapa <code>InstancedMesh</code> per bagian (badan, kepala, rambut, lengan, kartu, cincin, pin) dan gerakkan matriks bagiannya. Motif batik memakai satu tekstur atlas. Target ≤ 150 draw call dan ≤ 300 ribu segitiga pada mode SA.</li>
+<li>Di luar sidang, avatar diam dan render berhenti (<code>frameloop="demand"</code>). Batasi <code>dpr</code> ke <code>[1, 1.5]</code>.</li>
+<li>Ukur fps saat sidang diputar di jendela browser biasa 1920×1080 dengan GPU aktif, dan catat nama GPU-nya. Jangan memakai fps dari Playwright headless. Batas draw call berlaku untuk satu frame penuh, termasuk bayangan dan pantulan: matikan <code>renderer.info.autoReset</code> dan reset manual sekali per frame.</li>
+<li>Semua geometri dan tekstur dibuat dari kode atau disimpan lokal. Tidak ada unduhan saat berjalan.</li>
+<li>Beberapa komponen drei mengunduh dari CDN secara bawaan: <code>Environment</code> dengan <code>preset</code>, <code>MatcapTexture</code>, <code>NormalTexture</code>, <code>Cloud</code>, <code>useDetectGPU</code>, model Draco atau KTX2, dan <code>Text</code> tanpa font lokal. Jangan memakainya. Inisial digambar ke satu tekstur atlas. Nama lengkap saat ditunjuk memakai satu elemen HTML.</li>
+<li>Sediakan <strong>denah 2D</strong> SVG dengan data dan interaksi yang sama. Denah ini tampil otomatis bila WebGL tidak tersedia, dan bisa dipilih kapan saja. Denah harus bisa dipakai dengan papan ketik dan pembaca layar.</li>
+<li>Hormati <code>prefers-reduced-motion</code>: tanpa gerak kamera otomatis dan tanpa animasi avatar.</li>
+</ul>
+<h3>8.7 Kampus 3D: Senat Akademik per fakultas dan sekolah</h3>
+<p>Tampilan kedua untuk tahap SA. Setiap unit asal anggota (18 fakultas, 2 sekolah, perpustakaan, dan pimpinan universitas) diwakili gedungnya sendiri, dengan anggotanya berdiri di depan.</p>
+<ul>
+<li><strong>Denah</strong>: tapak gedung, jalan, sungai, danau, dan taman dari OpenStreetMap, disimpan lokal di <code>kampus.json</code>. Tulisan "© kontributor OpenStreetMap" wajib tampil. Atap, warna dinding, jumlah lantai, dan ciri khas dicatat bersama sumber dan tingkat keyakinannya. Bagian yang diperkirakan harus disebut perkiraan di panel unit.</li>
+<li><strong>Kampus UGM</strong> (tampilan awal): maket kampus dengan letak sebenarnya. Atap gedung unit sewarna koalisinya, bangunan lain biru pucat, dan pepohonan hijau mint supaya kampusnya terang dan tidak mengganggu.</li>
+<li><strong>Bangunan dan tempat ikonik</strong> dimodelkan khusus: Grha Sabha Pramana beserta Lapangan Pancasila, Masjid Kampus dan menaranya, GIK, gerbang dan Bundaran UGM, Wisma KAGAMA, University Club, Stadion Pancasila, GOR Nusantara. Danau Lembah, Selokan Mataram, dan Kali Code cukup diberi label. Semuanya tidak ikut hitungan suara.</li>
+<li><strong>Menjelajah</strong>: cari gedung atau tempat dari daftar, putar, perbesar, lihat dari atas, dan kompas yang mengembalikan utara ke atas. Label yang bertabrakan disembunyikan mulai dari yang kurang penting.</li>
+<li><strong>Menurut koalisi</strong>: gedung berpindah dan berkumpul di area koalisinya. Koalisi yang bergabung ditaruh bersebelahan.</li>
+<li><strong>Aturan kelompok</strong>: gedung ikut koalisi yang anggotanya terbanyak di unit itu. Bila dua koalisi seimbang, atau yang belum pasti lebih banyak, gedung ditaruh di "Belum pasti". Warna baju tetap mengikuti koalisi tiap anggota, supaya unit yang terbelah terlihat.</li>
+<li><strong>Memindahkan</strong>: di peta, seret biasa menggeser peta dengan titik yang dipegang tetap di bawah kursor. Gedung diangkat dengan menahannya sebentar atau lewat alat "Pindahkan", lalu dilepas di kartu koalisi. Di tata letak koalisi, gedung langsung bisa diseret antararea. Selalu bisa diurungkan.</li>
+<li><strong>Warna suara</strong>: gedung bisa diwarnai menurut bagian anggotanya yang memilih seorang kandidat.</li>
+<li><strong>Kelancaran</strong>: sasarannya sama dengan §8.6. Ukur bergantian dengan halaman tanpa 3D di browser biasa, karena beban program lain di laptop ikut menurunkan angkanya.</li>
+</ul>
+<h2 id="bagian-9">9 · Program kerja interaktif</h2>
+<h3>9.1 Data program</h3>
+<p>Setiap program punya: judul singkat, masalah, usulan, penerima manfaat, klaster, horizon (100 hari / 1 tahun / 5 tahun), kebutuhan biaya (belum dihitung / rendah / sedang / tinggi), dampak (rendah / sedang / tinggi), tingkat kesulitan, program lain yang menjadi prasyarat, pihak yang terlibat, ukuran keberhasilan, risiko, status (gagasan / dimatangkan / siap dipaparkan), dan tanda <strong>internal</strong> atau <strong>boleh dipaparkan</strong>.</p>
+<p>Sebelum disimpan, operator menentukan setiap baris tanpa nomor: program baru, subbutir dari baris di atas, catatan, atau lewati. Sumber tidak punya kolom judul, jadi usulkan judul paling panjang 80 karakter dari awal teks. Operator bisa mengubahnya, dan teks asli tetap disimpan utuh.</p>
+<p>Impor hanya mengisi teks asli dan judul. Kolom lain berstatus "belum diisi" sampai tim mengisinya. Jangan mengarang biaya, target, atau mitra. Semua program hasil impor bertanda <strong>internal</strong>.</p>
+<p>Usulan klaster awal, bisa diubah. Operator yang menempatkan program ke klaster: Kesejahteraan dosen dan tendik · Karier dan beban kerja · Mahasiswa dan inklusi · Riset dan kolaborasi ilmu · Pendanaan dan badan usaha · Aset dan infrastruktur · Organisasi dan layanan digital · Reputasi dan kemitraan.</p>
+<h3>9.2 Tampilan</h3>
+<ol>
+<li><strong>Peta gagasan.</strong> Jaringan program yang mengelompok per klaster. Garis menghubungkan program yang saling bergantung. Klik membuka kartu program.</li>
+<li><strong>Matriks dampak dan kesulitan.</strong> Kartu bisa digeser. Posisinya tersimpan sebagai penilaian tim.</li>
+<li><strong>Garis waktu.</strong> 100 hari, 1 tahun, dan 5 tahun. Program yang bergantung pada program lain tidak bisa ditaruh lebih awal tanpa peringatan.</li>
+<li><strong>Kecocokan dengan kriteria SA.</strong> Tabel program × lima kriteria Pasal 16. Kriteria yang belum didukung program apa pun terlihat jelas.</li>
+<li><strong>Relevansi per unit.</strong> Program mana yang menyentuh fakultas atau unsur tertentu, diisi oleh tim. Ini yang mengisi saran program di panel anggota.</li>
+</ol>
+<h3>9.3 Mode pemaparan</h3>
+<p>Rute <code>/paparan</code> menampilkan program sebagai rangkaian layar penuh untuk disajikan kepada SA, MWA, atau forum terbuka.</p>
+<ul>
+<li>Hanya memuat program bertanda <strong>boleh dipaparkan</strong> dan berstatus <strong>siap dipaparkan</strong>.</li>
+<li>Rute ini <strong>tidak pernah</strong> mengambil data orang, sikap, skenario, atau tindak lanjut. Pisahkan modul kuerinya, dan uji bahwa responsnya tidak memuat satu pun nama anggota.</li>
+<li>Memakai tata letak sendiri tanpa navigasi, penanda internal, profil aturan, atau nama skenario, termasuk di judul tab dan PDF. Kolom risiko, pihak yang terlibat, dan teks asli impor tidak dikirim ke halaman ini.</li>
+<li><code>Esc</code> keluar dari layar penuh (kenali lewat <code>fullscreenchange</code>) dan menampilkan layar kosong "Paparan selesai" dengan tautan kembali. War Room tidak pernah muncul langsung di depan audiens, dan dibuka dengan samarkan nama aktif.</li>
+<li>Bisa diekspor menjadi PDF.</li>
+</ul>
+<h2 id="bagian-10">10 · Tampilan</h2>
+<ul>
+<li>Pemandangan 3D memenuhi layar. Kartu putih mengambang di atasnya: tiga angka utama di kiri atas, hasil di kanan, kartu koalisi di bawah, dan bilah alat kecil. Semua kartu bisa disembunyikan.</li>
+<li>Bilah atas dan ruang rapat biru petrol. Kuning hanya untuk kandidat yang didukung, ambang, dan Menteri. Hindari kesan pusat komando militer, neon, dan angka berkedip.</li>
+<li>Satu kotak pencarian untuk orang, fakultas, dan tempat. Kontras teks minimal 4,5:1.</li>
+<li>Warna kandidat dipilih dari palet yang aman bagi buta warna, dan selalu disertai bentuk atau label. Jangan memakai hijau untuk kandidat utama dan merah untuk lawan.</li>
+<li>Font disimpan lokal. Angka memakai lebar tetap dan format <code>id-ID</code>.</li>
+<li>Bahasa Indonesia sehari-hari. Pakai "mendukung", "condong", "belum pasti", "kurang mendukung", "tidak mendukung". Hindari istilah perang untuk orang.</li>
+<li>Ukuran utama 1920×1080 di layar rapat dan 1366×768 di laptop. Pengisian data tetap bisa dipakai di lebar 768 px.</li>
+<li><strong>Samarkan nama</strong> (<code>Ctrl+Shift+H</code>): nama dan inisial diganti kode seperti "SA-27" yang tidak mengikuti urutan Excel. Jabatan, instansi, dan catatan disembunyikan. Berlaku di seluruh aplikasi, termasuk judul tab dan ruang 3D, kecuali cetakan per PIC (§7.5) yang memuat nama setelah operator mengonfirmasi. Aktif secara bawaan setiap aplikasi dibuka. Di sebelah sakelarnya tampil peringatan: "Unit dan posisi kursi masih bisa menunjukkan orangnya. Jangan bagikan tangkapan layar."</li>
+</ul>
+<h2 id="bagian-11">11 · Teknis dan keamanan</h2>
+<h3>11.1 Stack</h3>
+<p>Patok versi persis di <code>package.json</code>.</p>
+<ul>
+<li>Node 24.22.x, Next.js 16.4.6 (App Router), React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, shadcn/ui.</li>
+<li>better-sqlite3 13.2.0, drizzle-orm 0.45.4, zod 4.6.7.</li>
+<li>three 0.188.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9. Fiber versi ini membatasi React di bawah 19.4, jadi jangan menaikkan React.</li>
+<li>exceljs 4.4.0 (baca dan tulis <code>.xlsx</code>), d3-force, d3-scale, d3-shape, pdf-lib.</li>
+<li>Vitest 5.1.2, Playwright 1.65.1 (Chromium), @axe-core/playwright, Biome 2.6.9.</li>
+</ul>
+<p>Paket pendukung yang boleh dipasang tanpa bertanya: drizzle-kit, tsx, plugin build Tailwind, paket <code>@types/*</code> untuk pustaka di atas (termasuk <code>@types/three</code> 0.188.0), dan paket yang dipasang shadcn/ui. Patok versi yang belum tertulis saat W1 dan catat di <code>docs/PLAN.md</code>.</p>
+<p><strong>Node.</strong> Versi 24.22.3 ada di <code>E:\satu-kampus\.local\node-v24.22.3-win-x64</code>. Node bawaan laptop versi lain (26). Taruh folder itu di depan PATH pada setiap perintah <code>npm</code> dan <code>node</code>, dan pastikan <code>node -v</code> cocok sebelum memasang paket. Jangan mengubah isi folder Satu Kampus. Pada W1, buat <code>warroom.cmd</code> yang mengatur PATH yang sama, menjalankan <code>npm run warroom</code> di jendela konsol itu, dan membuka browser otomatis setelah server siap. Menutup jendela konsol mematikan server. Buat juga <code>periksa-rahasia.cmd</code> dengan PATH yang sama.</p>
+<p>Windows 11 dengan PowerShell 5.1: tidak ada <code>&amp;&amp;</code>. Skrip npm harus lintas platform. Bila <code>npm</code> diblokir execution policy, pakai <code>npm.cmd</code>.</p>
+<h3>11.2 Susunan kode</h3>
+<pre><code>src/app/            rute
+src/fitur/          senat, mwa, simulasi, ruang, program, paparan, data
+src/lib/mesin/      aturan, sa, mwa, simulasi, pengaruh, acak
+src/lib/kursi/      susunKursi
+src/lib/impor/      baca-xlsx, pemetaan, pemeriksaan, perbandingan
+src/db/             skema, kueri, kueri-paparan (terpisah)
+scripts/            data-contoh, periksa-rahasia, cadangan
+contoh/             pemetaan-contoh.xlsx
+</code></pre>
+<h3>11.3 Keamanan localhost</h3>
+<ul>
+<li>Server hanya mendengar di <code>127.0.0.1</code>. Tolak permintaan dengan header <code>Host</code> selain <code>127.0.0.1:&lt;port&gt;</code> dan <code>localhost:&lt;port&gt;</code>, serta permintaan yang mengubah data dengan <code>Origin</code> asing. Ini mencegah situs lain di browser membaca data lewat localhost.</li>
+<li>Content Security Policy tanpa sumber luar, dipasang lewat <code>proxy.ts</code> dengan nonce per permintaan. Semua halaman dirender dinamis, dan <code>cacheComponents</code> tidak dipakai. Izinkan <code>style-src-attr 'unsafe-inline'</code> dan <code>worker-src 'self' blob:</code>. <code>'unsafe-eval'</code> hanya untuk mode pengembangan. Uji CSP pada hasil build.</li>
+<li>Tidak ada CDN, font daring, analitik, atau telemetri (<code>NEXT_TELEMETRY_DISABLED=1</code>).</li>
+<li>Tidak ada fitur AI saat aplikasi berjalan. Data anggota tidak boleh keluar dari laptop.</li>
+<li>Data asli selalu dibuka dari hasil <code>next build</code>, bukan <code>next dev</code>. Respons berisi data anggota memakai <code>Cache-Control: no-store</code> dan tidak masuk cache Next. Data anggota tidak disimpan di <code>localStorage</code> atau <code>sessionStorage</code>, dan URL hanya memuat id. Halaman bertanda <code>translate="no"</code> dan formulir memakai <code>autocomplete="off"</code>, supaya nama tidak terkirim ke layanan terjemahan atau tersimpan di browser.</li>
+<li><code>.gitignore</code>: <code>node_modules/</code>, <code>.next/</code>, <code>data/</code>, <code>cadangan/</code>, <code>*.db*</code>, <code>*.log</code>, <code>*.xlsx</code> kecuali <code>contoh/pemetaan-contoh.xlsx</code>, <code>.env*</code>, <code>test-results/</code>, <code>playwright-report/</code>.</li>
+<li>Kait pre-commit menolak <code>.xlsx</code> selain berkas contoh, semua <code>.db*</code>, dan berkas di <code>data/</code> atau <code>cadangan/</code>. Simpan di <code>.githooks/</code> dan pasang lewat <code>git config core.hooksPath .githooks</code>. Jangan memakai <code>--no-verify</code>.</li>
+<li>Log hanya memuat id, bukan nama atau sikap.</li>
+<li>Cadangan dienkripsi dengan kata sandi pilihan operator (AES-256-GCM, kunci dari scrypt, memakai <code>node:crypto</code>). Kata sandi tidak disimpan. Ambil salinan dengan <code>db.serialize()</code> di memori lalu enkripsi, tanpa menulis salinan terbuka ke disk. Pemulihan memeriksa kata sandi dan keutuhan data dulu, menutup koneksi, menghapus <code>-wal</code> dan <code>-shm</code>, baru mengganti berkas. Sediakan tes bolak-baliknya.</li>
+<li>Tombol <strong>Hapus semua data</strong> dengan konfirmasi ketik, untuk dipakai setelah pemilihan selesai. Tombol ini menutup koneksi, menghapus basis data beserta <code>-wal</code>, <code>-shm</code>, dan salinan sebelum migrasi, lalu menanyakan apakah cadangan ikut dihapus. Setelah itu tampilkan yang harus dihapus sendiri: Excel asli, cadangan di tempat lain, PDF, dan kertas cetakan.</li>
+</ul>
+<h3>11.4 Bila nanti dipakai tim</h3>
+<p>Jangan membangun login sekarang. Cukup jaga agar mudah ditambahkan: semua akses data lewat <code>src/db/kueri</code>, setiap perubahan mencatat <code>dicatat_oleh</code>, dan tidak ada data anggota di kode sisi browser selain yang sedang ditampilkan. Membuka aplikasi ke jaringan lain adalah keputusan §15.</p>
+<h2 id="bagian-12">12 · Gerbang mutu</h2>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Gerbang</th>
+<th>Lulus bila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipe dan lint</td>
+<td><code>tsc --noEmit</code> dan <code>biome check</code> bersih</td>
+</tr>
+<tr>
+<td>Mesin</td>
+<td>Semua nilai §6.3 dan sifat §6.6 lulus</td>
+</tr>
+<tr>
+<td>Impor</td>
+<td>Excel contoh terbaca penuh. Setiap keanehan §5.1 dan pemeriksaan §5.4 punya tes</td>
+</tr>
+<tr>
+<td>Simulasi</td>
+<td>10.000 percobaan berantai ≤ 3 detik di laptop pemilik, dan UI tetap responsif</td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Mode SA ≥ 30 fps dan memenuhi batas §8.6, diukur di laptop pemilik</td>
+</tr>
+<tr>
+<td>Denah 2D</td>
+<td>Semua tindakan di 3D bisa dilakukan di denah dengan papan ketik</td>
+</tr>
+<tr>
+<td>Aksesibilitas</td>
+<td>axe tanpa temuan serious atau critical di setiap rute, kedua tema</td>
+</tr>
+<tr>
+<td>Jaringan</td>
+<td>Tes Playwright membuka setiap rute, termasuk <code>/ruang</code> dalam kedua mode, dan mencatat nol permintaan ke luar <code>127.0.0.1</code> serta nol pelanggaran CSP ke alamat luar. Periksa peristiwa <code>securitypolicyviolation</code>, karena permintaan yang diblokir CSP tidak muncul di daftar permintaan</td>
+</tr>
+<tr>
+<td>Paparan</td>
+<td>Respons <code>/paparan</code> tidak memuat nama anggota, sikap, atau program internal</td>
+</tr>
+<tr>
+<td>Cetakan</td>
+<td>Cetakan per PIC tidak memuat sikap, hasil, atau catatan</td>
+</tr>
+<tr>
+<td>Rahasia</td>
+<td>Di folder proyek, satu-satunya <code>.xlsx</code> adalah berkas contoh dan satu-satunya basis data adalah <code>data/contoh.db</code>. Riwayat git tidak memuat <code>.xlsx</code> lain, <code>.db</code>, atau isi <code>data/</code> dan <code>cadangan/</code>. Nama asli diperiksa pemilik dengan <code>periksa-rahasia.cmd</code>, yang membandingkan nama di basis data asli dengan isi folder dan riwayat git, lalu hanya mencetak jumlah dan letak temuan. Agent menguji skrip itu dengan data contoh dan menulis "menunggu pemeriksaan pemilik"</td>
+</tr>
+<tr>
+<td>Alur rapat</td>
+<td>Impor → peta → skenario → sidang 3D → cetak tindak lanjut selesai ≤ 15 menit dengan data contoh</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bagian-13">13 · Tahap</h2>
+<p>Berhenti di akhir setiap tahap. Gerbang diuji pada rute dan layar yang sudah ada di tahap itu, lalu diulang penuh di W6. Setiap laporan memuat apa yang jadi, bukti gerbang, yang belum diukur, dan keputusan yang menunggu pemilik.</p>
+<div class="gulir" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Hasil</th>
+<th>Selesai bila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W0</strong> Rancangan</td>
+<td><code>docs/SPEC.md</code>, <code>docs/PLAN.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, dan satu pratinjau HTML statis berisi Ringkasan, peta MWA, dan sketsa ruang 3D dengan data fiktif</td>
+<td>Pemilik menyetujui arah tampilan</td>
+</tr>
+<tr>
+<td><strong>W1</strong> Kerangka dan impor</td>
+<td>Aplikasi berjalan di <code>127.0.0.1</code>, dua basis data, data contoh, alur impor lengkap termasuk program, layar kandidat, samarkan nama, <code>warroom.cmd</code>, <code>periksa-rahasia.cmd</code>, keamanan §11.3 kecuali cadangan dan hapus semua data</td>
+<td>Gerbang impor, jaringan, dan rahasia lulus</td>
+</tr>
+<tr>
+<td><strong>W2</strong> Mesin</td>
+<td>Semua fungsi §6 dengan tes, termasuk <code>putarUlang</code></td>
+<td>Gerbang mesin dan simulasi lulus</td>
+</tr>
+<tr>
+<td><strong>W3</strong> Peta dan simulasi</td>
+<td>Ringkasan, Senat, MWA, panel anggota, Simulasi, tindak lanjut, serta layar profil aturan dan asumsi di <code>/data</code></td>
+<td>Satu skenario bisa dibuat, dibandingkan, dan dicetak. Mengganti profil aturan mengubah hasil di semua layar. Gerbang cetakan lulus</td>
+</tr>
+<tr>
+<td><strong>W4</strong> Ruang 3D</td>
+<td>Ruang, dua susunan kursi, avatar, sidang, kampus per fakultas (§8.7), denah 2D</td>
+<td>Gerbang 3D dan denah lulus</td>
+</tr>
+<tr>
+<td><strong>W5</strong> Program</td>
+<td>Lima tampilan program dan mode pemaparan</td>
+<td>Gerbang paparan lulus</td>
+</tr>
+<tr>
+<td><strong>W6</strong> Pemantapan</td>
+<td>Cadangan, hapus data, aksesibilitas, uji alur rapat, <code>docs/PANDUAN.md</code> untuk operator</td>
+<td>Semua gerbang §12 punya hasil</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bagian-14">14 · Pesan siap kirim per tahap</h2>
+<p>Kirim satu pesan per percakapan.</p>
+<h3>W0 · Rancangan</h3>
+<pre><code class="language-text">Baca docs/PROMPT.md mulai dari &quot;## 1 · Konteks&quot; sampai selesai (abaikan Bagian 0) dan lihat docs/acuan/ruang-rapat.webp.
+
+Kerjakan Tahap W0 saja. Tulis docs/SPEC.md, docs/PLAN.md, AGENTS.md, dan CLAUDE.md. Buat docs/pratinjau/index.html yang bisa dibuka tanpa server: layar Ringkasan, peta MWA dengan bobot Menteri, dan sketsa ruang rapat. Pakai data fiktif.
+
+Perubahan keputusan dari pemilik: tidak ada.
+(Ganti baris di atas bila ada. Perubahan ini mengalahkan isi prompt. Catat di docs/SPEC.md dan AGENTS.md beserta bagian yang terpengaruh.)
+
+Sebutkan bagian prompt yang bertentangan atau kurang jelas, beserta usulanmu. Jangan memasang paket. Jangan meminta atau membuka Excel asli. Berhenti setelah laporan docs/laporan/W0.md selesai.
+</code></pre>
+<h3>W1 · Kerangka dan impor</h3>
+<pre><code class="language-text">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W1 saja, sesuai barisnya di §13. Bagian terpenting: §4, §5, §7, §9.1, §10, §11. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Mulai dari scripts/data-contoh.mts yang meniru semua keanehan Excel di §5.1, lalu tulis tes impor sampai gagal, baru implementasikan. Pasang penjagaan Host, Origin, dan CSP sejak awal. Uji hanya dengan contoh/pemetaan-contoh.xlsx. Impor program dari .xlsx dan .md termasuk tahap ini.
+
+Di akhir, jelaskan langkah saya membuka warroom.cmd dan mengimpor Excel asli sendiri. Berhenti setelah docs/laporan/W1.md selesai.
+</code></pre>
+<h3>W2 · Mesin hitung</h3>
+<pre><code class="language-text">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W2 saja, sesuai barisnya di §13. Bagian terpenting: §4, §6, §8.4. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Ubah setiap baris §6.3 dan setiap sifat §6.6 menjadi tes, tunjukkan tesnya gagal, lalu implementasikan. Pakai bilangan bulat untuk bobot MWA. Semua keacakan berseed.
+
+Laporkan waktu 10.000 percobaan berantai dan tampilkan contoh hasil dari data sintetis. Berhenti setelah docs/laporan/W2.md selesai.
+</code></pre>
+<h3>W3 · Peta dan simulasi</h3>
+<pre><code class="language-text">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0). Lihat juga docs/pratinjau/index.html.
+
+Kerjakan Tahap W3 saja, sesuai barisnya di §13. Bagian terpenting: §5.5, §6, §7, §10. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Bangun Ringkasan, Senat, MWA, panel anggota, Simulasi, tindak lanjut, serta layar profil aturan dan asumsi. Setiap angka peluang menampilkan asumsi, galat, dan waktu data. Pastikan mode samarkan nama berlaku di semua layar dan judul tab.
+
+Buka aplikasinya di browser dan periksa di 1920×1080, 1366×768, dan 768 px pada kedua tema. Berhenti setelah docs/laporan/W3.md selesai.
+</code></pre>
+<h3>W4 · Ruang rapat 3D</h3>
+<pre><code class="language-text">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0). Lihat juga docs/acuan/ruang-rapat.webp.
+
+Kerjakan Tahap W4 saja, sesuai barisnya di §13. Bagian terpenting: §6.4, §7.3, §8, §10. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Urutannya: tes dan fungsi susunKursi, denah 2D, ruangan, avatar instanced, kamera, animasi sidang, lalu kampus 3D (§8.7). Animasi memutar hasil dari mesin W2, tidak menghitung sendiri. Avatar tidak meniru wajah siapa pun.
+
+Ukur fps, draw call, dan jumlah segitiga pada mode SA dengan 90 orang. Bandingkan tangkapan layar sudut &quot;Pintu masuk&quot; dengan foto acuan. Berhenti setelah docs/laporan/W4.md selesai.
+</code></pre>
+<h3>W5 · Program</h3>
+<pre><code class="language-text">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W5 saja, sesuai barisnya di §13. Bagian terpenting: §4.1, §9, §10. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Bangun lima tampilan program dan rute /paparan di atas data program yang sudah diimpor sejak W1. Kolom yang tidak ada di sumber dibiarkan &quot;belum diisi&quot;. Pisahkan kueri paparan dari kueri lain, lalu buktikan dengan tes bahwa /paparan tidak memuat data orang atau program internal.
+
+Berhenti setelah docs/laporan/W5.md selesai.
+</code></pre>
+<h3>W6 · Pemantapan</h3>
+<pre><code class="language-text">Baca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).
+
+Kerjakan Tahap W6 saja, sesuai barisnya di §13. Bagian terpenting: §11, §12, §15. Pakai data contoh. Jangan menjalankan npm run warroom.
+
+Bangun cadangan terenkripsi, pemulihan, dan hapus semua data. Jalankan semua gerbang §12 dan tulis hasil terukurnya dalam satu tabel. Lakukan alur rapat dari awal sampai akhir dengan data contoh dan catat waktunya.
+
+Tulis docs/PANDUAN.md untuk operator yang bukan programmer. Berhenti setelah docs/laporan/W6.md selesai.
+</code></pre>
+<h2 id="bagian-15">15 · Berhenti dan tanya pemilik</h2>
+<p>Berhenti dan minta keputusan sebelum:</p>
+<ul>
+<li>membuka aplikasi ke jaringan selain <code>127.0.0.1</code>, memasangnya di server, atau menyambungkannya ke layanan luar;</li>
+<li>mengirim data anggota ke layanan AI mana pun;</li>
+<li>membaca Excel asli, menjalankan <code>npm run warroom</code>, atau membuka folder data asli;</li>
+<li>mengubah angka atau tafsir di §4 dan §6;</li>
+<li>memakai logo resmi UGM, atau mengunduh foto orang dari internet;</li>
+<li>menambah pustaka di luar daftar §11.1;</li>
+<li>menghapus data atau riwayat git.</li>
+</ul>
+<h2 id="bagian-16">16 · Sumber</h2>
+<ul>
+<li><a href="https://hukor.ugm.ac.id/wp-content/uploads/sites/42/download-manager-files/1726631382wpdm_PerMWA-3-Tahun-2016-Tata-Cara-Seleksi-Calon-Rektor-dan-Pemilihan-Rektor-UGM.pdf">PerMWA UGM Nomor 3 Tahun 2016</a>: seluruh pasal di §4.1.</li>
+<li><a href="http://simpan.ugm.ac.id/s/HzwjCDdknuuONBK">PerMWA UGM Nomor 1 Tahun 2022</a>: perubahan Pasal 3, 5, 8, 14, 15, dan 21.</li>
+<li><a href="https://ugm.ac.id/id/berita/13700-panut-mulyono-terpilih-sebagai-rektor-baru-ugm">Berita UGM, pemilihan Rektor 2017</a>: 25 suara, bobot wakil Menteri, dan urutan putaran.</li>
+<li><a href="https://ugm.ac.id/id/berita/22496-tiga-calon-rektor-ugm-periode-2022-2027-terseleksi/">Berita UGM, seleksi SA 2022</a>: penilaian lima kriteria oleh SA.</li>
+<li><a href="https://ugm.ac.id/id/berita/22521-ova-emilia-terpilih-sebagai-rektor-ugm-periode-2022-2027">Berita UGM, pemilihan Rektor 2022</a>: total 25 suara, Rektor tidak memilih.</li>
+</ul>
+<p>Diakses 23 Desember 2026. Catatan "satu orang tiga suara" berasal dari tim dan belum punya sumber resmi.</p></article>
+</div></main></div>
+<div class="kabar" role="status" id="kabar"></div>
+<script type="application/json" id="md">"# Prompt: War Room Pemilihan Rektor UGM\n\nAplikasi localhost untuk tim pemenangan satu bakal calon Rektor Universitas Gadjah Mada. Isinya peta dukungan di Senat Akademik (SA) dan Majelis Wali Amanat (MWA), simulasi suara kedua tahap, ruang rapat 3D berisi avatar semua anggota, dan program kerja yang bisa dijelajahi.\n\nDisusun 23 Desember 2026. Prompt ini sengaja tidak memuat nama anggota, nama kandidat, atau arah dukungan siapa pun, selain nama pejabat lama di tautan berita publik (§16). Data anggota masuk lewat impor Excel di laptop pemilik.\n\n## Bagian 0 · Untuk pemilik proyek (agent mengabaikan bagian ini)\n\n### 0.1 Siapkan folder\n\nWar Room dibuat sebagai proyek terpisah dari Satu Kampus. Satu Kampus melarang data per orang dan ditujukan bagi pimpinan UGM yang sedang menjabat, sedangkan War Room berisi perkiraan sikap per orang.\n\nJalankan dari folder yang berisi `PROMPT.md` ini:\n\n```powershell\nNew-Item -ItemType Directory -Force E:\\war-room-rektor\\docs\\acuan | Out-Null\nCopy-Item .\\PROMPT.md, .\\PROMPT.html E:\\war-room-rektor\\docs\\\nCopy-Item .\\acuan\\ruang-rapat.webp E:\\war-room-rektor\\docs\\acuan\\\nSet-Location E:\\war-room-rektor\ngit init -b main\n```\n\nNode 24 yang dibutuhkan sudah ada di proyek Satu Kampus. Agent memakainya sendiri sesuai §11.1, jadi Anda tidak perlu mengatur apa pun.\n\n### 0.2 Jaga berkas rahasia\n\n- Jangan salin Excel asli ke folder proyek dan jangan lampirkan ke percakapan agent. Agent bekerja dengan Excel tiruan yang bentuknya sama.\n- Setelah tahap W1 selesai, buka aplikasi dengan klik dua kali `warroom.cmd`, lalu impor berkas asli lewat menu **Data dan Aturan**. Data asli tersimpan di `E:\\war-room-data`, terpisah dari folder proyek.\n- Setelah impor data asli dan di akhir setiap tahap, klik dua kali `periksa-rahasia.cmd`. Hasilnya harus 0 temuan.\n- Tutup aplikasi itu sebelum mengirim pesan tahap berikutnya kepada agent.\n- Pastikan `E:\\war-room-rektor` dan `E:\\war-room-data` tidak ikut tersinkron ke OneDrive atau Google Drive.\n- Nyalakan **Pengaturan > Privasi & keamanan > Enkripsi perangkat** dan pastikan drive E: ikut terenkripsi. Windows Home tidak punya pengaturan BitLocker lengkap. Bila menu itu tidak ada, tunda impor data asli sampai disk terenkripsi dengan cara lain.\n\n### 0.3 Cara menjalankan\n\nBuka folder `E:\\war-room-rektor` di Claude Code atau Codex, lalu kirim pesan tahap W0 dari §14. Agent berhenti di akhir setiap tahap. Baca laporannya, coba hasilnya, lalu kirim pesan tahap berikutnya. Pakai satu percakapan per tahap.\n\nMulai W1, `warroom.cmd` membuka aplikasi dengan data asli Anda. Untuk mematikan aplikasi, tutup jendela hitam (konsol) yang terbuka bersamanya. Menutup browser saja tidak cukup.\n\n### 0.4 Keputusan bawaan\n\nBila ada yang tidak cocok, tulis perubahannya di baris \"Perubahan keputusan\" pada pesan W0. Mengubah tabel ini saja tidak berpengaruh karena agent tidak membacanya.\n\n| # | Hal | Bawaan |\n|---|---|---|\n| 1 | Tempat berjalan | Satu laptop, `127.0.0.1`, tanpa internet saat dipakai |\n| 2 | Pengguna | Satu operator mengisi data, tim melihat di layar rapat |\n| 3 | Stack | Sama dengan Satu Kampus, ditambah pustaka 3D |\n| 4 | Aturan SA | \"Satu orang tiga suara\" sebagai bawaan, penilaian lima kriteria tersedia |\n| 5 | Aturan MWA | Menteri 35%, sisanya dibagi rata, Rektor tanpa suara |\n| 6 | Avatar | Figur bergaya dengan inisial, tanpa meniru wajah asli |\n| 7 | Identitas | Tanpa logo resmi UGM, penanda \"Dokumen internal tim · simulasi\" di setiap layar kecuali mode pemaparan |\n\n### 0.5 Yang perlu Anda pastikan\n\n1. **Aturan resmi periode 2027–2032.** Saat prompt ini disusun, aturan dan jadwalnya belum ditemukan. Begitu terbit, sesuaikan di menu Data dan Aturan.\n2. **Pilihan ke-2 dan ke-3 setiap anggota SA.** Excel mencatat satu pilihan per orang, sedangkan skema tiga suara memerlukan tiga.\n3. **Arti kolom \"Status Quo\".** Kolom itu bisa berarti kandidat tertentu atau kelompok yang kandidatnya belum jelas. Aplikasi akan menanyakannya saat impor.\n\n---\n\n## 1 · Konteks\n\nKamu membangun War Room dari nol di folder ini. Folder ini berisi `docs/PROMPT.md`, `docs/PROMPT.html` (salinan untuk dibaca manusia), dan `docs/acuan/ruang-rapat.webp` (foto ruang rapat sebagai acuan suasana 3D).\n\nPemilihan berjalan dalam dua tahap:\n\n1. **Seleksi di SA.** Sekitar 90 anggota memilih dari semua bakal calon. Tiga nama lolos.\n2. **Pemilihan di MWA.** 19 anggota memilih satu dari tiga nama. Menteri memegang 35% suara dan Rektor yang menjabat tidak memilih.\n\nKedua tahap menuntut strategi berbeda. Di SA, menjadi pilihan kedua atau ketiga bagi banyak orang sudah cukup. Di MWA, yang menentukan adalah mayoritas dan posisi Menteri.\n\nWar Room harus menjawab empat pertanyaan ini dalam satu rapat:\n\n- Seberapa besar peluang kandidat utama lolos tiga besar, lalu terpilih?\n- Kombinasi suara mana saja yang cukup untuk menang?\n- Siapa yang perlu ditemui lebih dulu, dan siapa yang menghubungi?\n- Program mana yang paling relevan untuk dibicarakan dengan orang itu?\n\n## 2 · Pengguna, ukuran berhasil, dan anti-tujuan\n\n**Pengguna:** operator (mengisi dan mengimpor data), kandidat utama dan tim inti (membaca di layar rapat), serta PIC (menerima daftar tindak lanjut dari operator).\n\n**Berhasil bila:**\n\n- Operator mengimpor Excel dan melihat peta kedua lembaga dalam waktu paling lama 5 menit, termasuk memetakan kolom.\n- Mengubah sikap satu anggota langsung memperbarui hitungan suara, dan peluang hasil simulasi menyusul dalam waktu paling lama 3 detik.\n- Setiap angka peluang menampilkan asumsi, jumlah percobaan, dan waktu data terakhir diubah.\n- Ruang 3D menampilkan 19 anggota MWA atau 90 anggota SA dengan ≥ 30 fps di laptop pemilik.\n- Tidak ada permintaan jaringan keluar saat aplikasi dipakai (dibuktikan dengan tes).\n\n**Anti-tujuan.** Pekerjaan gagal bila salah satu terjadi, walaupun aplikasinya jalan:\n\n- perkiraan sikap terlihat seperti hasil suara resmi;\n- peluang ditampilkan sebagai kepastian, atau tanpa asumsinya;\n- nama atau sikap anggota muncul di log, commit, tangkapan layar, laporan, atau layar pemaparan;\n- sikap, agama, pandangan politik, atau kesehatan seseorang ditebak dari nama, gelar, atau organisasinya;\n- ada fitur untuk menekan, mengancam, menjanjikan imbalan, menyebar kabar bohong, atau membongkar pilihan seseorang setelah pemungutan suara rahasia;\n- wajah orang sungguhan dibuat atau diubah oleh AI. Foto asli yang dipasang tim sendiri boleh;\n- agent membuka Excel asli milik pemilik.\n\n## 3 · Cara kerja\n\nKamu memegang tiga peran: analis pemilu (hitungan suara harus tahan diperdebatkan), perancang produk, dan lead engineer.\n\n- Kerjakan satu tahap yang diminta (§13), lalu berhenti. Jangan mulai tahap berikutnya.\n- Klaim \"selesai\" disertai bukti: keluaran perintah, angka terukur, atau tangkapan layar dari **data sintetis**. Yang tidak bisa diukur ditulis \"belum diukur\" beserta alasannya.\n- Mesin hitung dikerjakan dengan tes lebih dulu. Tulis tes, jalankan sampai gagal, lalu implementasikan.\n- Baca dokumentasi pustaka yang terpasang sebelum memakai API-nya.\n- Catat keputusan di `docs/PLAN.md` dan hasil tahap di `docs/laporan/W*.md`.\n- Commit kecil per tahap dengan pesan bahasa Indonesia. Jangan push dan jangan membuat repositori jarak jauh.\n- Pada W0, buat `AGENTS.md` berisi ringkasan §2 (anti-tujuan), §3, §11, dan §15, serta `CLAUDE.md` yang merujuk ke `AGENTS.md`.\n\n## 4 · Aturan pemilihan\n\nSemua aturan disimpan sebagai **profil aturan** yang bisa diganti di menu Data dan Aturan. Jangan menanam angka aturan di komponen UI.\n\n### 4.1 Dasar yang sudah diperiksa\n\nSumber: Peraturan MWA UGM Nomor 3 Tahun 2016 dan perubahannya, Nomor 1 Tahun 2022. Perubahan 2022 menyentuh Pasal 3, 5, 8, 14, 15, dan 21. Pasal tentang penilaian SA dan pemungutan suara MWA tidak berubah.\n\n| Hal | Ketentuan | Pasal |\n|---|---|---|\n| Rapat pleno SA sah | Hadir lebih dari 2/3 anggota. Bila belum terpenuhi, ditunda 2×15 menit lalu dinyatakan sah | 13(2) |\n| Penilaian SA | Lima kriteria: komitmen pada nilai dan jati diri UGM, menjaga keutuhan dan keberlanjutan UGM, integritas dan komitmen, kepemimpinan dan kemampuan manajerial, wawasan pendidikan tinggi | 16 |\n| Hasil SA | Tiga calon. Bila bakal calon tiga atau kurang, semuanya ditetapkan | 17(1)–(2) |\n| Rincian penilaian SA | Ditentukan rapat pleno SA | 17(4) |\n| Rapat MWA sah | Hadir lebih dari 2/3 anggota, dengan penundaan yang sama | 19(2) |\n| Cara memilih di MWA | Musyawarah dahulu, lalu pemungutan suara bila tidak mufakat | 22 |\n| Bobot suara | Menteri 35% dari keseluruhan suara, sisa 65% dibagi rata kepada anggota lain | 23(1)–(3) |\n| Rektor | Tidak memiliki hak suara | 23(5) |\n| Yang memilih | Anggota MWA yang hadir | 24(1) |\n| Putaran 1 | Menghasilkan dua calon teratas. Lebih dari 50% langsung terpilih | 25(1)a, 25(2) |\n| Seri di putaran 1 | Pemungutan suara ulang untuk calon yang suaranya sama | 25(3) |\n| Putaran 2 | Memilih satu dari dua calon | 25(1)b |\n\n### 4.2 Yang belum pasti\n\n- Catatan tim menyebut SA akan memakai **satu orang tiga suara**. Ini berbeda dari penilaian lima kriteria di Pasal 16. Sediakan keduanya dan beri label \"Catatan tim, belum terverifikasi\" pada profil tiga suara.\n- Peraturan tidak menjelaskan pembulatan bobot Menteri. Berita resmi UGM tentang pemilihan 2017 menyebut 25 suara, yaitu 16 anggota masing-masing 1 suara dan wakil Menteri 9 suara. Pemilihan 2022 juga menghasilkan 25 suara. Sediakan dua cara hitung (§6.2).\n- Peraturan tidak mengatur seri di putaran 2. Jangan mengundi pemenang. Tampilkan sebagai \"seri, belum diatur\".\n- Peraturan tidak mengatur seri di batas tiga besar SA. Ikuti aturan simulasi di §6.1.\n- Peraturan tidak menyebut apakah anggota SA atau MWA yang mencalonkan diri tetap memilih. Sediakan sakelar per anggota \"punya hak suara\".\n\n### 4.3 Profil aturan bawaan\n\n```ts\ntype ProfilAturan = {\n  id: string; nama: string;\n  status: \"peraturan\" | \"catatan-tim\" | \"kustom\";\n  sumber: string;\n  sa: {\n    metode: \"tiga-suara\" | \"lima-kriteria\";\n    suaraPerOrang: number;             // 3\n    jumlahLolos: number;               // 3\n    kuorum: { pembilang: 2; penyebut: 3 }; // hadir > 2/3\n    skala: { min: number; maks: number };  // dipakai metode lima-kriteria, label Asumsi\n    bobotKriteria: number[];           // lima angka, bawaan sama besar, label Asumsi\n  };\n  mwa: {\n    persenMenteri: number;             // 35\n    caraBobot: \"persen\" | \"bulat\";\n    dasarSuara: \"hadir\" | \"berhak\";    // lihat §6.2\n    kuorum: { pembilang: 2; penyebut: 3 };\n  };\n};\n```\n\nSediakan dua profil siap pakai: **\"Tiga suara (catatan tim)\"** sebagai bawaan dan **\"PerMWA 3/2016\"** dengan metode lima kriteria.\n\n## 5 · Data\n\n### 5.1 Bentuk Excel sumber\n\nPemilik punya satu berkas `.xlsx`. Bentuknya seperti di bawah, sudah dicocokkan dengan berkas asli. Nama kolom kandidat berbeda-beda antar-sheet, jadi pengimpor membacanya dari berkas dan **tidak boleh** menanam nama apa pun.\n\n| Sheet | Isi | Hal yang perlu ditangani |\n|---|---|---|\n| `Peta MWA UGM` | 19 anggota. Kolom B–E: nomor, nama, unsur, jabatan atau instansi. Kolom F–H: tanda per kandidat atau kelompok, diisi `1` | Judul di baris 2. Tanda Menteri berupa rumus `=F23*0.33`, dan F23 adalah total yang diketik. Satu total kolom juga diketik, bukan rumus. Rektor tanpa tanda. Kolom I hanya berisi catatan teks. Di bawahnya ada **tabel kedua** (lihat bawah) |\n| `Peta Dekan` | 20 fakultas dan sekolah beserta dekan. Kolom E–H: tanda | Bertumpuk dengan baris Dekan di `SA Baru`, dengan gaya penulisan unit yang berbeda |\n| `SA Baru` | 90 anggota di baris 3–92. Kolom A nomor, B unit, C jabatan, D–E nama, F–K tanda, L PIC, M catatan | Judul kolom dibaca dari baris 2 karena baris 1 hanya judul umum yang digabung. B digabung ke bawah per unit. C **tidak** digabung: \"Senat\" hanya ditulis di baris pertamanya, jadi teruskan nilai terakhir selama masih dalam unit yang sama. Letak nama ditentukan dari isi: bila D berupa angka, nama ada di E, dan bila D berupa teks, nama ada di D. Selain Dekan dan Senat ada satu baris Perwakilan. Enam baris pertama berisi jabatan pimpinan universitas tanpa nama. Kolom H, I, J tidak punya judul dan berwarna kuning, tetapi hanya H yang berisi tanda dan I tersembunyi. Dua sel nama punya komentar dan tiga sel nama berwarna kuning. Baris 93–95 berisi total |\n| `Rencana Program …` (cari lewat awalan) | Judul di B2. Baris 3–21 bernomor 1–19. Baris 22–35 tanpa nomor | Baris tanpa nomor bercampur: program baru, potongan kalimat, dan butir a–d di bawah baris yang berakhiran titik dua. Sebagian teks diawali karakter tak terlihat U+2060 |\n| `Sheet7` | Catatan bebas | **Jangan diimpor.** Tampilkan \"dilewati\" di laporan impor |\n\n**Tabel kedua di `Peta MWA UGM`** terdiri atas tiga blok bertumpuk mulai baris 25. Setiap blok punya judul bebas, nomor, nama, dan unsur, tanpa kolom kandidat. Satu blok berarti \"masih perlu dipastikan\". Sebagian anggota tidak tercantum, sebagian nama disingkat, dan Menteri ditulis dengan nama jabatannya.\n\n**Sel gabungan.** exceljs mengulang nilai sel induk di semua sel gabungan. Periksa `cell.isMerged` dan `cell.master`, lalu anggap sel anak kosong, kecuali unit yang memang diteruskan ke bawah. Gabungan yang perlu ditiru di data contoh: `Peta MWA UGM` B22:E23, F23:H23, B25:C25, B31:C31, B42:D42; `SA Baru` D2:E2, G1:K1, C3:E3 sampai C8:E8, A93:E93 sampai A95:E95, F95:K95, serta kolom B per unit; dan baris total `Peta Dekan`.\n\n**Baris anggota** adalah baris yang kolom nomornya berisi angka dan letaknya di atas baris total. **Rumus** dibaca dari `result`. Bila kosong, tampilkan \"rumus tanpa hasil\", jangan dianggap 0.\n\nDaftar program juga tersedia sebagai Markdown bernomor. Pengimpor program menerima `.xlsx` dan `.md`.\n\n### 5.2 Data sintetis\n\nBuat `scripts/data-contoh.mts` yang menghasilkan `contoh/pemetaan-contoh.xlsx` dengan bentuk persis §5.1, termasuk semua keanehannya. Pakai nama buatan yang jelas fiktif (\"Anggota SA 01\", \"Kandidat Merah\"). Sebaran sikapnya buatan sendiri dengan seed tetap. Rumus ditulis beserta `result`-nya. Sertakan juga dua gaya penulisan unit, satu pasangan nama dekan yang berbeda, satu nama jabatan, dan dua nama yang disingkat. Semua tes, tangkapan layar, dan demo memakai berkas ini.\n\n### 5.3 Alur impor\n\n1. **Pilih berkas.** Berkas dibaca di server lokal dari memori dan tidak disalin ke folder proyek.\n2. **Petakan kolom.** Kolom tanda adalah kolom di sebelah kanan kolom identitas (nomor, unit, jabatan, nama, unsur, instansi) yang berisi minimal satu angka atau rumus di baris anggota. Aplikasi menampilkan huruf kolom, judul, warna judul, dan jumlah isinya. Operator memilih artinya: kandidat tertentu, *belum pasti*, atau *kelompok tanpa kandidat*. Kandidat bisa dibuat langsung di sini, dan judul dari sheet berbeda bisa menuju kandidat yang sama. Kolom tanda tanpa judul wajib dipetakan. Kolom kosong atau berisi teks dilaporkan \"dilewati\". Tiga blok di tabel kedua MWA dipetakan dengan pilihan yang sama, tanpa menebak artinya dari judul. Pemetaan disimpan untuk impor berikutnya.\n3. **Periksa.** Tampilkan laporan sebelum menyimpan (§5.4).\n4. **Simpan.** Impor pertama membuat data. Impor berikutnya menampilkan perbedaan per anggota, dan operator memilih mana yang diterima. Perubahan yang dibuat di aplikasi tidak tertimpa diam-diam.\n\nAnggota tanpa nama tetap disimpan dengan jabatan sebagai nama tampil dan status \"nama belum diisi\". Pada impor berikutnya, pimpinan dan Dekan dicocokkan lewat lembaga, unit, dan jabatan. Anggota lain dicocokkan lewat nama tanpa gelar dan unit. Bila tidak pasti, operator memilih \"orang yang sama\" atau \"orang baru\". Memperbaiki nama tidak memutus riwayat.\n\nKolom L mengisi `pic`. Isi kolom M dan komentar sel ditampilkan per baris, dan operator memilih mana yang disalin ke `catatan`. Sel nama berwarna dilaporkan alamatnya saja.\n\nTanda pada kolom kandidat menjadi sikap **mendukung (+2)** terhadap kandidat itu dan **netral (0)** terhadap yang lain. Tanda *belum pasti* menjadi netral terhadap semua. *Kelompok tanpa kandidat* disimpan sebagai label. Sampai dihubungkan ke seorang kandidat, anggotanya dihitung netral dalam simulasi dan ditampilkan terpisah sebagai \"kelompok, kandidat belum jelas\".\n\nTanda hanya mengisi sikap, tidak mengisi `pilihan_sa`. Pilihan 1–3 diisi operator dari informasi langsung. Yang belum diketahui berstatus \"belum didata\". Tampilkan jumlahnya, jangan mengisinya dengan tebakan.\n\n### 5.4 Pemeriksaan saat impor\n\n- Jumlah anggota per sheet, dibandingkan dengan 90 dan 19.\n- Jumlah tanda per kolom, dibandingkan dengan baris total di Excel. Angka lebih dari 0 atau rumus dihitung satu tanda. Tanda Menteri dihitung terpisah. Total yang diketik manual dilaporkan dan tidak dipakai sebagai pembanding.\n- Anggota tanpa tanda atau dengan lebih dari satu tanda.\n- **`Peta Dekan` dan `SA Baru`:** pasangkan berdasarkan unit setelah awalan \"Fakultas\" dan singkatan dalam kurung dibuang. Bila unit sama tetapi nama atau sikapnya berbeda, operator memilih mana yang benar. Hasilnya tetap satu orang per unit.\n- **Dua tabel MWA:** cocokkan berurutan lewat nama persis, nama tanpa gelar, lalu kolom jabatan. Nama yang hanya mirip menjadi usulan. Yang tidak ada di blok mana pun dilaporkan \"tidak tercantum\", bukan \"berbeda\". Baris yang tidak cocok tidak dijadikan orang baru tanpa persetujuan operator.\n- **Orang yang sama di SA dan MWA:** usulkan penggabungan lewat nama tanpa gelar dan lewat jabatan, lalu minta operator memastikan. Rektor ada di kedua lembaga, tetapi di `SA Baru` hanya tertulis sebagai jabatan.\n- **Peran khusus:** `menteri` dan `rektor` dipastikan operator. Jangan menetapkannya hanya dari kata \"rektor\", karena kata itu juga muncul pada anggota lain. Data MWA bisa disimpan bila ada tepat satu Menteri dan satu Rektor.\n- **Bobot Menteri:** bandingkan nilai sel ÷ F23 sebagai persentase dengan `persenMenteri` di profil aktif.\n\n### 5.5 Tabel\n\nSQLite lewat Drizzle, dengan **dua basis data terpisah**:\n\n| Basis data | Letak | Dibuka oleh |\n|---|---|---|\n| Contoh | `data/contoh.db`, dibuat dari Excel contoh | `npm run dev`, `npm run demo` (hasil build), semua tes, dan tangkapan layar |\n| Asli | `E:\\war-room-data\\warroom.db`, di luar proyek, diatur lewat `WARROOM_DATA` | Hanya pemilik, lewat `warroom.cmd` (menjalankan `npm run warroom`, hasil build) dan `periksa-rahasia.cmd` (baca saja) |\n\nAgent tidak pernah menjalankan kedua berkas `.cmd` itu atau `npm run warroom`, dan tidak membuka folder data asli. Tes berhenti dengan galat bila jalurnya bukan `contoh.db`. Setiap layar kecuali `/paparan` menampilkan \"DATA CONTOH\" atau \"DATA ASLI\". Perubahan skema memakai migrasi yang diuji pada `contoh.db`, dan `npm run warroom` membuat salinan di folder data asli sebelum migrasi.\n\n- `orang`: id, nama, nama tampil, inisial, kode samaran acak, tampilan avatar (boleh kosong).\n- `keanggotaan`: orang, lembaga (`SA`/`MWA`), jabatan, unit (SA) atau unsur (MWA), peran khusus (`menteri`/`rektor`/`ketua`/`sekretaris`/kosong), kelompok (boleh kosong), punya hak suara, peluang hadir (bawaan 100%), nomor kursi, `pic`, `catatan`.\n- `kelompok` (tampil sebagai **koalisi**): id, nama, warna, paket tiga kandidat berurutan (boleh kosong), dan koalisi yang diikuti bila bergabung.\n- `riwayat_jabatan`: orang, kategori (`universitas`/`kementerian`/`organisasi`/`lain`), jabatan, lembaga, tahun mulai dan selesai (boleh kosong), tautan sumber (wajib), keterangan, sudah diperiksa atau belum.\n- `era_rektor`: nama, tahun mulai, tahun selesai, sumber.\n- `kandidat`: id, nama, nama pendek, warna, `utama` (tepat satu), aktif.\n- `sikap`: orang, lembaga, kandidat, tingkat (−2 sampai +2), terkunci (hanya untuk +2 atau −2), sumber informasi (`langsung`/`pihak ketiga`/`perkiraan`), tanggal, dicatat oleh. Untuk orang yang duduk di SA dan MWA, sikap berlaku di keduanya secara bawaan. Operator bisa memisahkannya, dan perbedaannya diberi tanda.\n- `pilihan_sa`: orang, urutan 1–3, kandidat atau kosong.\n- `riwayat`: setiap perubahan sikap, nilai lama dan baru, waktu, alasan, dicatat oleh.\n- `tindak_lanjut`: orang, PIC, tujuan, tenggat, status, hasil, program terkait.\n- `program`, `klaster`, `program_kriteria`, `program_unit`, `program_ketergantungan` (§9).\n- `skenario`: nama, profil aturan, asumsi, perubahan sikap terhadap data utama, hasil terakhir, seed.\n- `profil_aturan`, `pemetaan_impor`, `pengaturan`.\n\nSemua isian bebas (catatan, alasan, tujuan, hasil, label kelompok) dibatasi 280 karakter dengan petunjuk: \"Tulis fakta yang relevan untuk pertemuan. Jangan menulis agama, pandangan atau afiliasi politik, kesehatan, urusan pribadi, atau janji imbalan.\"\n\n## 6 · Mesin hitung\n\nFungsi murni di `src/lib/mesin/`, tanpa React, tanpa basis data, dan tanpa `Math.random`. Semua keacakan memakai pembangkit berseed.\n\nSetiap percobaan punya aliran acak sendiri yang diturunkan dari seed dan nomor percobaan. Kehadiran, guncangan, dan galat setiap pasangan anggota–kandidat selalu diambil dalam urutan tetap, walaupun anggota absen atau pilihannya sudah didata. Pemungutan ulang memakai aliran terpisah. Dengan begitu, mengubah satu anggota tidak menggeser angka acak anggota lain.\n\n### 6.1 Tahap SA\n\n**Metode tiga suara.** Setiap anggota yang hadir memberi satu suara kepada tiga kandidat berbeda. Tiga perolehan tertinggi lolos.\n\nAmbang aman, yaitu jumlah suara yang pasti lolos apa pun pilihan orang lain:\n\n```\nambang(n, v, s) = floor(v × n / (s + 1)) + 1\nn = pemilih yang hadir, v = suara per orang, s = jumlah yang lolos\n```\n\nRumus ini berlaku bila kandidat lebih dari `s`. Bila hasilnya lebih dari `n`, tampilkan \"tidak ada ambang aman\". Sebut \"ambang aman\", bukan \"syarat menang\", karena kandidat bisa lolos dengan suara lebih sedikit.\n\n**Kepastian lolos saat sebagian suara sudah diketahui.** Kandidat pasti lolos bila tiga lawan mustahil sama-sama menyamai suaranya. Untuk setiap lawan, hitung kekurangannya. Lawan yang kekurangannya melebihi jumlah anggota yang masih bisa memberinya suara diabaikan. Bila lawan tersisa kurang dari tiga, atau jumlah tiga kekurangan terkecil melebihi sisa suara, hasilnya \"pasti lolos\". Syarat ini cukup tetapi tidak perlu, jadi selain itu tulis \"belum pasti\". Tanpa suara yang diketahui dan 90 hadir, suara yang dibutuhkan harus 68.\n\n**Metode lima kriteria.** Setiap anggota menilai setiap kandidat pada lima kriteria. Skor kandidat adalah rata-rata berbobot dari semua anggota yang hadir. Skala dan bobot berlabel Asumsi karena ditentukan rapat pleno SA. Dalam simulasi, nilai seseorang berasal dari tingkat sikapnya melalui tabel yang bisa diubah (bawaan: −2 → 20%, −1 → 40%, 0 → 60%, +1 → 75%, +2 → 90% dari rentang skala) ditambah galat acak dengan simpangan baku 8% dari rentang, lalu dipotong pada batas skala. Galat 8% diambil terpisah untuk setiap anggota, kandidat, dan kriteria. Kedua guncangan di §6.4 ikut ditambahkan dengan simpangan baku σ × 20% dari rentang. Sikap terkunci memakai nilai tabel tanpa galat pribadi. `pilihan_sa` tidak dipakai pada metode ini.\n\n**Seri di batas tiga besar.** Sisa kursi diundi berseed di antara kandidat yang seri supaya percobaan bisa lanjut ke MWA (label Asumsi). Undian memakai satu angka acak per kandidat per percobaan. Tampilkan juga berapa persen percobaan yang memerlukan undian.\n\n**Tiga kandidat atau kurang.** Tahap SA dilewati dan semuanya lolos (Pasal 17(2)). Tampilkan \"ditetapkan tanpa seleksi\" sebagai pengganti peluang, dan sembunyikan ambang.\n\n### 6.2 Tahap MWA\n\n`n` adalah jumlah anggota yang memilih selain Menteri. Pakai bilangan bulat supaya batas 50% tidak rusak oleh pembulatan pecahan.\n\n| Cara | Bobot anggota lain | Bobot Menteri | Total |\n|---|---|---|---|\n| `persen` (bawaan, Pasal 23) | 65 | 35 × n | 100 × n |\n| `bulat` (cocok dengan 25 suara pada 2017) | 1 | pembulatan terdekat dari n × 35/65 | n + bobot Menteri |\n\nUntuk `persenMenteri = p`, gantikan 35 dengan p dan 65 dengan 100 − p. Bila Menteri atau wakilnya tidak memilih, semua anggota lain berbobot sama dan bobot Menteri 0.\n\nBawaan memakai `n` dari anggota yang **hadir**. Ini tafsir dari Pasal 24(1) dan angka 2017, jadi beri label \"Tafsir\". Sediakan sakelar untuk memakai seluruh anggota yang berhak. Pada pilihan itu, bobot orang yang absen hangus dan mayoritas dihitung dari suara yang masuk.\n\nKuorum menghitung semua anggota yang hadir, termasuk Rektor. Bobot dan mayoritas hanya menghitung pemilih.\n\n**Alur putaran:**\n\n1. Bila ada calon dengan `2 × suara > total suara masuk`, ia terpilih.\n2. Bila tidak, dua teratas maju. Seri yang menentukan siapa masuk dua besar diselesaikan dengan pemungutan suara ulang antara yang seri. Pemungutan ulang ini hanya menentukan siapa yang maju, jadi suara di atas 50% di sini belum membuat calon terpilih. Bila ketiganya seri, putaran 1 diulang seluruhnya (label Tafsir).\n3. Putaran 2 memilih suara terbanyak. Seri ditampilkan \"seri, belum diatur\".\n\nDengan dua calon, putaran 1 langsung menentukan, dan seri diselesaikan dengan pemungutan ulang. Dengan satu calon, tampilkan \"calon tunggal, belum diatur\" tanpa simulasi. Tanpa kandidat aktif, tampilkan keadaan kosong.\n\n**Koalisi pemenang.** Hitung dan tampilkan jumlah minimal anggota yang diperlukan dengan dan tanpa Menteri. Tampilkan juga persentasenya, karena beberapa kombinasi menang atau kalah dengan selisih di bawah 1%.\n\n### 6.3 Nilai acuan wajib\n\nSemua nilai di bawah sudah dihitung dengan skrip terpisah. Jadikan tes.\n\n**Ambang aman SA (v = 3, s = 3):**\n\n| Hadir | Total suara | Ambang aman |\n|---|---|---|\n| 90 | 270 | 68 |\n| 80 | 240 | 61 |\n| 61 | 183 | 46 |\n\nNilai uji tambahan: n = 90, v = 2, s = 3 menghasilkan 46.\n\nKuorum: 61 dari 90 anggota SA, 13 dari 19 anggota MWA.\n\n**Koalisi MWA:**\n\n| Cara | n | Bobot Menteri / total | Dengan Menteri | Tanpa Menteri |\n|---|---|---|---|---|\n| persen | 17 | 595 / 1700 | 4 (50,29%); 3 kalah (46,47%) | 14; 13 kalah (49,71%) |\n| persen | 16 | 560 / 1600 | 4 (51,25%); 3 kalah (47,19%) | 13; 12 kalah (48,75%) |\n| persen | 15 | 525 / 1500 | 4 (52,33%); 3 kalah (48,00%) | 12; 11 kalah (47,67%) |\n| bulat | 17 | 9 / 26 | 5 (53,85%); **4 seri (50,00%)** | 14; **13 seri (50,00%)** |\n| bulat | 16 | 9 / 25 | 4 (52,00%); 3 kalah (48,00%) | 13; 12 kalah (48,00%) |\n| bulat | 15 | 8 / 23 | 4 (52,17%); 3 kalah (47,83%) | 12; 11 kalah (47,83%) |\n\n\"Dengan Menteri\" adalah jumlah anggota lain yang dibutuhkan selain Menteri. Kolom \"Tanpa Menteri\" berarti Menteri memilih calon lain.\n\nBila Menteri tidak memilih sama sekali: n = 17 perlu 9; n = 16 perlu 9, dan 8 seri; n = 15 perlu 8.\n\n**Alur putaran, dari pemilihan 2017 (cara bulat, total 25):** putaran 1 menghasilkan 11, 7, 7. Dua calon yang seri dipilih ulang dengan hasil 13 dan 12. Putaran akhir menghasilkan 15 dan 10. Mesin harus menghasilkan urutan keputusan yang sama dari masukan ini.\n\n### 6.4 Simulasi peluang\n\nModel utilitas di bawah dipakai untuk SA metode tiga suara dan untuk MWA. SA metode lima kriteria memakai model nilai di §6.1, lalu tiga nama yang lolos diteruskan ke model MWA.\n\n1. Setiap tingkat sikap punya bobot dasar yang bisa diubah: +2 → 20, +1 → 4, 0 → 1, −1 → 0,25, −2 → 0,05. Sikap terkunci +2 memakai 200 dan terkunci −2 memakai 0,005. Semua berlabel Asumsi.\n2. Untuk setiap anggota dan kandidat, `utilitas = ln(bobot) + galat Gumbel(0,1) + guncangan umum + guncangan unit`.\n3. Kedua guncangan diambil sekali per percobaan dari distribusi normal. **Guncangan umum** per kandidat berlaku untuk semua anggota SA dan MWA (`σ_umum`, bawaan 0,5). **Guncangan unit** per pasangan unit–kandidat membuat anggota satu unit cenderung bergerak bersama (`σ_unit`, bawaan 0,5). Di MWA, unsur dipakai sebagai unit. Orang di dua lembaga memakai unit SA-nya di kedua tahap. Keduanya berlabel Asumsi. Tanpa guncangan umum, simulasi terlalu percaya diri karena salah perkiraan yang searah tidak terwakili.\n4. Urutan utilitas menjadi urutan pilihan. SA memakai tiga teratas. MWA putaran 1 memakai yang tertinggi di antara calon yang lolos SA, dan putaran 2 yang lebih tinggi di antara dua calon tersisa.\n5. Pilihan SA yang sudah didata mengalahkan hasil acak. Urutan yang masih kosong diisi dari utilitas tertinggi di antara kandidat yang belum terpakai. Bila sikap dan pilihan yang didata bertentangan, tampilkan peringatan.\n6. Kehadiran diambil dari peluang hadir. Bila kuorum tidak tercapai, percobaan tetap dihitung karena rapat sah setelah penundaan, dan jumlah kejadiannya dilaporkan.\n7. Pada pemungutan ulang di putaran 1 MWA, galat diambil ulang, paling banyak lima kali. Galat baru hanya berlaku untuk pemungutan ulang itu, dan putaran 2 memakai utilitas awal. Bila masih seri, atau putaran 2 seri, percobaan dicatat \"seri tidak terselesaikan\". Percobaan itu tetap masuk penyebut dan tidak dihitung menang.\n\nPeluang terpilih dihitung **berantai**: kandidat harus lolos SA dulu, lalu menang di MWA melawan dua lawan yang lolos pada percobaan yang sama. Tampilkan tiga angka: peluang lolos SA, peluang menang MWA bila lolos, dan peluang keseluruhan.\n\nBawaan 10.000 percobaan di Web Worker. Tampilkan galat Monte Carlo (`√(p(1−p)/N)`) dan persentase \"seri tidak terselesaikan\". Bulatkan peluang ke persen utuh, tetapi tulis \"\u003c1%\" dan \">99%\" di ujungnya. Hasil simulasi tidak pernah ditampilkan sebagai 0% atau 100%. Untuk \"menang MWA bila lolos\", N adalah jumlah percobaan yang lolos SA. Bila kurang dari 200, tampilkan \"data percobaan terlalu sedikit\".\n\n**Putar ulang.** Sediakan `putarUlang(seed, nomorPercobaan)` yang mengembalikan jejak satu percobaan: siapa yang hadir, pilihan setiap anggota di setiap putaran dan pemungutan ulang, serta hasilnya. Hasilnya harus sama dengan percobaan bernomor sama di simulasi massal. \"Hasil paling umum\" berarti gabungan tiga nama yang lolos dan pemenang MWA yang paling sering muncul, diwakili percobaan bernomor terkecil dengan gabungan itu.\n\n### 6.5 Pengaruh per anggota\n\nUntuk setiap anggota, hitung kenaikan **peluang keseluruhan** kandidat utama bila sikapnya naik satu tingkat. Pakai angka acak yang sama untuk kedua keadaan, dan hitung ulang hanya suara anggota itu supaya cepat. Untuk orang yang duduk di dua lembaga, sikap dinaikkan di keduanya dan hasilnya satu baris. Tampilkan juga kenaikan peluang lolos SA atau menang MWA sesuai lembaganya.\n\nHasilnya menjadi urutan **prioritas silaturahmi**. Anggota yang sudah +2, terkunci, atau ketiga pilihannya sudah didata tampil di daftar terpisah \"dijaga\". Anggota tanpa hak suara tidak dihitung.\n\nGalat beda dihitung dari pasangan percobaan: simpangan baku selisih per percobaan dibagi √N. Beda yang kurang dari dua kali galat itu ditandai \"tidak terbedakan\". Perhitungan ini berjalan di latar setelah peluang utama tampil.\n\n### 6.6 Sifat yang harus selalu benar\n\n- Pada metode tiga suara, total suara SA sama dengan 3 × jumlah pemilih yang hadir, dan tidak ada kandidat menerima lebih dari satu suara per orang.\n- Total bobot MWA di setiap putaran sama dengan jumlah bobot anggota yang benar-benar memilih. Nilainya sama dengan tabel §6.2 bila Menteri memilih dan tidak ada bobot yang hangus.\n- Kandidat dengan suara ≥ ambang aman selalu lolos (uji dengan ribuan susunan suara acak).\n- Menaikkan sikap terhadap satu kandidat tidak pernah menurunkan peluang lolos SA kandidat itu pada seed yang sama.\n- Tujuh kandidat dengan sikap netral semua dan kedua σ = 0 memberi peluang lolos sekitar 3/7 setelah seri diundi.\n- Rektor tidak pernah menyumbang suara di MWA.\n- Seed yang sama menghasilkan angka yang sama persis.\n- Nol sampai empat kandidat aktif tidak menimbulkan galat dan mengikuti aturan §6.1 dan §6.2.\n\n## 7 · Layar\n\nNavigasi kiri dengan tujuh menu. Setiap layar kecuali `/paparan` menampilkan penanda \"Dokumen internal tim · simulasi\", waktu data terakhir diubah, profil aturan aktif, dan skenario aktif.\n\n| Rute | Isi |\n|---|---|\n| `/` **Ringkasan** | Alur Bakal calon → SA → 3 nama → MWA → Rektor. Tiga peluang dari §6.4, posisi terhadap ambang, lima prioritas teratas, dan tenggat terdekat |\n| `/senat` **Senat Akademik** | Peta 90 anggota per unit |\n| `/mwa` **Majelis Wali Amanat** | Peta 19 anggota dengan ukuran sesuai bobot suara |\n| `/simulasi` **Simulasi** | Skenario dan perbandingan |\n| `/ruang` **Ruang Rapat 3D** | §8 |\n| `/program` **Program** | §9 |\n| `/data` **Data dan Aturan** | Impor, kandidat, profil aturan, asumsi, cadangan |\n\n### 7.1 Peta Senat Akademik\n\n- Tampilan utama berupa petak per unit. Setiap anggota satu titik, dengan warna kandidat yang paling didukung, dan arsiran untuk belum pasti. Klik membuka panel anggota.\n- Bilah **pilihan pertama** per kandidat, tanpa garis ambang. Sumbernya `pilihan_sa` urutan 1. Bila kosong, pakai satu-satunya kandidat dengan sikap positif tertinggi dan beri label \"dari sikap\". Selain itu anggota dihitung belum pasti.\n- Bilah **perkiraan total suara** dari simulasi (median dan rentang 80%), dengan garis ambang aman sesuai jumlah hadir. Kedua bilah dipisah karena ambang berlaku untuk total suara, bukan untuk pilihan pertama. Pakai aturan yang sama di Ringkasan.\n- **Kelengkapan pilihan ke-2 dan ke-3** (\"12 dari 90 sudah didata\").\n- Bila profil aktif memakai lima kriteria, kedua bilah diganti skor rata-rata per kandidat beserta jaraknya ke peringkat ketiga dan keempat. Ambang dan kelengkapan pilihan disembunyikan.\n- **Penghitung tiga suara.** Operator memilih kandidat, lalu menandai anggota atau satu unit sekaligus yang diasumsikan memberinya suara, paling banyak tiga kandidat per orang. Tampilkan peringkat, garis batas tiga besar, sisa suara, dan jumlah suara tambahan yang menjamin kandidat utama lolos. Penandaan ini tersimpan sebagai skenario dan tidak mengubah data utama. Contoh perilakunya ada di `docs/PROMPT.html`, bagian \"Hitung suara Senat Akademik\".\n- Filter: unit, sikap, PIC, belum ada PIC, tanpa kontak dalam 14 hari.\n- Tampilan tabel untuk mengisi cepat dengan papan ketik.\n\n### 7.2 Peta MWA\n\n- Diagram setengah lingkaran dengan lebar busur sesuai bobot. Menteri terlihat jelas sebagai satu busur 35%. Rektor ditampilkan terpisah dengan label \"tanpa hak suara\".\n- Panel **Jalan menuju menang**: jumlah minimal anggota dengan dan tanpa Menteri, yang sudah mendukung, dan kekurangannya.\n- Operator bisa menandai siapa yang diasumsikan mendukung dan melihat apakah kombinasi itu cukup pada kedua cara bobot. Bila hasil kedua cara berbeda, tampilkan peringatan.\n- Pemilih tiga nama yang lolos dari SA, atau pakai hasil simulasi SA.\n\n### 7.3 Panel anggota\n\nNama, jabatan, unit, lembaga, sikap terhadap setiap kandidat, pilihan 1–3 untuk SA, sumber informasi, riwayat, PIC, tindak lanjut berikutnya, pengaruh terhadap peluang, dan sampai tiga program yang relevan dengan unitnya. Bila relevansi belum diisi, tampilkan \"belum ada program yang ditandai untuk unit ini\".\n\n**Latar belakang.** Panel yang sama dipakai untuk kandidat, anggota SA, dan anggota MWA: foto, nama lengkap, fakultas asal, bidang, lalu lima bagian:\n\n1. Muhammadiyah, termasuk organisasi otonom dan perguruan tingginya.\n2. Nahdlatul Ulama, termasuk badan otonom dan lembaganya.\n3. Kementerian dan lembaga negara.\n4. Jabatan di universitas. Nama rektor yang menjabat saat itu dihitung dari tahun jabatan dan tabel `era_rektor`, bukan diketik. Bila tahunnya kosong, era tidak ditampilkan.\n5. Organisasi lain dan jabatan lain.\n\n- Isinya hanya **jabatan yang diumumkan secara terbuka dan punya tautan sumber**. Jangan menyimpulkan afiliasi dari nama, gelar, sekolah, kehadiran di acara, atau kedekatan. Bila tidak ada, tulis \"Tidak ditemukan jabatan yang diumumkan secara terbuka\", dan jelaskan bahwa itu bukan bukti tidak ada.\n- Latar belakang tidak pernah mengubah sikap, koalisi, atau peluang secara otomatis.\n- Foto dipasang tim dari berkas di laptop, dipotong persegi, dan disimpan lokal. Tanpa foto, tampilkan inisial.\n- \"Samarkan nama\" juga menyembunyikan foto dan seluruh latar belakang.\n\n**Halaman Anggota.** Daftar seluruh anggota disusun per fakultas di SA dan per kategori di MWA:\n\n- Setiap fakultas punya warna tetap dan gambar gedungnya sendiri, dibuat dari data tapak yang sama dengan peta kampus. Kategori MWA memakai ikon.\n- Deretan ubin di atas menyaring satu fakultas. Setiap kartu fakultas berisi jumlah anggota, bilah pembagian koalisi, dan berapa yang memilih kandidat utama. Yang dihitung hanya anggota yang hadir.\n- Ada pilihan Kartu dan Tabel. Koalisi, tiga pilihan, dan kehadiran bisa diubah langsung di keduanya.\n- Warna fakultas tidak boleh sama dengan kuning milik kandidat utama, dan teks di atasnya punya kontras minimal 4,5:1.\n\n### 7.3.1 Kandidat dan koalisi\n\n- Operator bisa menambah, mengubah, menonaktifkan, dan menghapus kandidat, atau mengambilnya dari daftar anggota. Menghapus kandidat membersihkan semua suaranya dan bisa diurungkan. Warna kandidat lain tidak berubah.\n- Operator bisa membuat koalisi, memberinya paket tiga kandidat, dan memasukkan anggota SA maupun MWA satu per satu, lewat klik avatar, atau banyak sekaligus dari tabel.\n- Anggota memakai paket koalisinya. Pilihan pribadi mengalahkan paket. Satu orang tidak bisa memberi dua suara kepada kandidat yang sama.\n- Koalisi bisa bergabung dengan koalisi lain dan memakai paket tujuannya. Rantai yang melingkar tidak boleh membuat hitungan macet.\n- Di SA, tampilkan untuk setiap kandidat: jumlah suara, **persen anggota** (suara dibagi anggota hadir), **persen suara** (suara dibagi seluruh suara yang sudah ditentukan), rincian sebagai pilihan 1, 2, dan 3, serta asalnya per koalisi dan per unit.\n- Di MWA, urutan pilihan menentukan suara di putaran 2. Suara yang belum ditentukan tidak boleh dianggap abstain, jadi hasilnya \"belum pasti\".\n- **Uji koalisi**: semua kemungkinan dua kelompok bergabung, termasuk kelompok belum pasti. Mencoba satu gabungan tidak mengubah data sampai tombol Terapkan ditekan. Halamannya berisi, berurutan:\n  1. satu kalimat kesimpulan,\n  2. bagan alur enam langkah: koalisi bergabung, suara di Senat, tiga besar, putaran 1 MWA, putaran 2, rektor terpilih. Langkah yang berubah ditandai, termasuk bila hanya susunan tiga namanya yang berubah,\n  3. diagram aliran suara dari koalisi ke kandidat,\n  4. kotak silang \"siapa bergabung dengan siapa\",\n  5. grafik sebelum dan sesudah dengan garis ambang aman,\n  6. peringkat semua gabungan, dan\n  7. perbandingan skenario tersimpan.\n  Semua angka diambil dari mesin hitung yang sama, dan tersedia tabel sebagai pengganti gambar.\n\n**Mengubah data di aplikasi.** Operator bisa menambah, mengubah, dan menghapus anggota, mengganti nama unit, memilih gedungnya, dan menulis informasi terbaru per unit. Semua tampilan membaca satu sumber data, jadi perubahan langsung berlaku di ruang rapat, peta, tabel, dan hitungan, serta bisa diurungkan.\n\n- Nomor anggota yang dihapus tidak dipakai lagi, supaya fotonya tidak menempel ke orang lain.\n- Kursi Menteri dan Rektor tidak bisa dihapus, hanya diganti orangnya, karena bobot suaranya melekat pada kursi itu.\n- Bila aplikasi terbuka di dua tab, tab yang datanya lama ditolak saat menyimpan dan diminta memuat ulang.\n\nBila folder `aplikasi/` ikut disalin ke proyek ini, isinya purwarupa yang sudah berjalan untuk bagian ini. Pakai `mesin.js` dan `uji.mjs` sebagai acuan perilaku, `tiga.js` (mesin Three.js), `ruang.js`, `suara.js` (susunan per calon), `avatar.js`, `kampus.js`, dan `ikon.js` sebagai acuan tampilan 3D, `laman-anggota.js` dan `laman-uji.js` sebagai acuan halaman, dan jangan membuka `aplikasi/data/`.\n\n### 7.4 Simulasi\n\n- Skenario menyimpan perbedaan terhadap data utama tanpa mengubah data itu.\n- Pengaturan: kehadiran, sikap per kelompok (\"semua yang belum pasti di unit ini bergeser +1\"), posisi Menteri, daftar kandidat, `σ_umum`, `σ_unit`, dan bobot sikap.\n- Bandingkan sampai tiga skenario berdampingan, selalu dengan data utama sebagai pembanding.\n- Sediakan tiga skenario awal: *Data sekarang*, *Belum pasti condong ke lawan terkuat*, dan *Menteri memilih lawan*.\n- Hasil: grafik sebaran suara, tiga peluang, kombinasi tiga nama yang paling sering lolos, dan daftar pengaruh.\n\n### 7.5 Prioritas suara\n\nSatu layar yang menjawab \"di mana suara kandidat utama masih bisa bertambah\". Semua angka berasal dari mesin hitung, tanpa menebak peluang perorangan.\n\n- **Per koalisi**: tambahan suara SA dan persen MWA bila kandidat utama masuk ke paket koalisi itu, hasil akhirnya, dan nama yang tergeser.\n- **Per unit SA**: jumlah anggota yang sudah memilih, yang masih punya pilihan kosong, dan yang pilihannya sudah penuh dengan calon lain. Ketiganya harus berjumlah sama dengan anggota hadir.\n- **Per anggota MWA**: bobot suara dan arah suaranya sekarang. Rektor tidak ikut karena tidak punya hak suara.\n\n### 7.6 Tindak lanjut\n\nDaftar kerja di Ringkasan dan panel anggota: siapa menemui siapa, tujuannya, program yang dibawa, tenggat, dan hasil.\n\nBisa dicetak per PIC. Cetakan hanya memuat nama, unit, tujuan pertemuan, program yang dibawa, dan tenggat untuk anggota yang menjadi tugas PIC itu. Sikap terhadap kandidat mana pun, pilihan 1–3, hasil, sumber informasi, pengaruh, dan catatan tidak ikut tercetak. Beri nama PIC, tanggal cetak, dan tulisan \"Jangan difoto atau diteruskan\". Cetakan skenario hanya memuat angka gabungan.\n\n## 8 · Ruang rapat 3D\n\nAcuan: `docs/acuan/ruang-rapat.webp`. Tiru suasana dan tata ruangnya, bukan orangnya.\n\n### 8.1 Ruangan\n\n- Ruangnya lapang: Senat sekitar 48 x 30 satuan, MWA sekitar 32 x 24 satuan, dengan lorong yang cukup lebar untuk melihat setiap orang dari dekat.\n- Tata ruang mengikuti foto acuan, tetapi warnanya biru petrol supaya foto anggota dan warna koalisi menonjol.\n- Lantai kayu yang sedikit memantul, dengan lambang matahari emas di tengah.\n- Dinding depan: panel gelap, lambang burung emas yang disederhanakan, dan tulisan ruang yang bisa diubah di pengaturan.\n- Dinding kanan: dua baris bingkai potret. Isi bingkai berupa siluet polos, bukan wajah.\n- Meja berbentuk U dengan taplak krem dan rumbai terakota, kursi kayu berlapis kulit cokelat, mikrofon meja, map, botol air, dan rangkaian bunga di tengah.\n- Dua bendera di sisi kanan: biru dan kuning, tanpa lambang.\n\n### 8.2 Dua susunan tempat duduk\n\n| Mode | Kursi | Susunan |\n|---|---|---|\n| MWA | 19 | Satu lapis di sisi luar meja U, dikelompokkan per kategori: Guru Besar, Non Guru Besar, Alumni, Tokoh Masyarakat, dan unsur lain. Menteri di tengah deret depan dengan tanda emas. Rektor redup dan bertuliskan \"tidak memilih\". Jangan menulis persentase bobot di samping nama orang |\n| SA | 90 | Tiga lapis U bertingkat dengan jarak antarbaris 1,65 m, satu blok per delegasi fakultas, dengan hologram transparan gedung fakultas itu di belakang barisnya. Hologram diseret ke kartu koalisi untuk memindahkan seluruh fakultas. Dilepas di tempat lain berarti batal dan gedungnya kembali. Hanya lapis pertama yang bermeja. Ruangan melebar dan memanjang otomatis agar muat |\n\nPosisi kursi dihitung oleh fungsi murni `susunKursi(mode, anggota)` yang mengembalikan posisi dan arah. Tes: jumlah kursi tepat, jarak antarkursi ≥ 0,7 m, semua menghadap ke dalam, dan tidak ada yang bertabrakan dengan meja atau dinding. Operator bisa menukar kursi, dan susunannya tersimpan.\n\nSediakan podium untuk kandidat yang memaparkan.\n\n### 8.3 Avatar\n\n- Figur setengah realistis: kepala berwajah sederhana, rambut, tangan, jas berkerah, kemeja, dan dasi, dalam pose duduk dan berdiri. Paling banyak 2.600 segitiga per orang. Warna kulit dan rambut dipilih dari `id` secara tetap, bukan ditebak dari data orangnya.\n- Jangan menebak jenis kelamin, usia, atau agama dari nama. Rupa avatar (rambut pendek, rambut panjang, kerudung, atau peci) hanya diatur manual oleh operator, untuk anggota maupun kandidat.\n- Foto melayang di atas kepala bila tim sudah memasangnya, selain itu inisial. Warna jas mengikuti koalisi, dan titik di atas kepala menunjukkan kandidat yang dipilih: tiga di SA, satu di MWA.\n- Kandidat berdiri di panggung depan. Tinggi panggungnya mengikuti jumlah suara.\n- Papan nama berisi inisial, di meja atau di sandaran kursi bagi yang tidak bermeja. Nama lengkap muncul saat ditunjuk.\n- Warna sikap tampil sebagai cincin di lantai dan pin kecil, disertai bentuk berbeda per kandidat supaya tidak hanya mengandalkan warna.\n- Menteri diberi cincin lebih besar sesuai bobot. Rektor diberi cincin abu-abu bertanda \"tanpa hak suara\".\n- Animasi ringan selama sidang: bernapas, menoleh ke pembicara, dan mengangkat kartu suara.\n\n### 8.4 Simulasi pemungutan suara\n\nTombol **Jalankan sidang** memutar satu percobaan lewat `putarUlang` (§6.4) langkah demi langkah:\n\n1. Anggota yang hadir muncul di kursinya, tanpa animasi berjalan. Kursi yang absen kosong.\n2. Kandidat bergiliran ke podium. Saat kandidat utama tampil, layar dinding menampilkan judul programnya. Untuk kandidat lain, hanya namanya.\n3. Anggota mengangkat kartu: tiga pada SA, satu pada MWA. Pada metode lima kriteria, anggota mengangkat satu lembar penilaian.\n4. Papan hitung di dinding depan bertambah sesuai bobot, dengan garis ambang atau garis 50%. Pada metode lima kriteria, papan menampilkan skor rata-rata tanpa garis.\n5. Hasil putaran, pemungutan ulang, atau putaran 2, lalu hasil akhir.\n\nKontrol: putar, jeda, maju selangkah, kecepatan 1×/2×/4×, ulangi dengan percobaan lain, dan pilih \"hasil paling umum\". Teks tetap di layar: **\"Ilustrasi satu kemungkinan. Pemungutan suara sebenarnya bersifat rahasia.\"**\n\nPurwarupa punya versi sederhananya, **Putar penghitungan**: suara dari data sekarang dibuka satu per satu menurut urutan duduk, panggung kandidat naik, dan hasil akhirnya harus sama persis dengan panel hasil. Di MWA, putaran 2 berjalan otomatis bila tidak ada yang melewati 50% dan semua suara sudah ditentukan.\n\n### 8.5 Kamera dan interaksi\n\n- Kamera bergerak bebas seperti di peta kampus: seret untuk menggeser, klik kanan atau Shift + seret untuk memutar, roda untuk memperbesar ke arah yang ditunjuk. Kamera tidak boleh menembus dinding depan.\n- Gedung atau orang diangkat dengan menahannya sebentar, supaya menggeser pandangan tidak memindahkan siapa pun.\n- Sudut siap pakai: Pintu masuk (seperti foto acuan), Kepala meja, Podium, Dari atas.\n- Klik avatar membuka panel anggota §7.3. Ubah sikap di panel, dan cincinnya langsung berubah.\n- Filter meredupkan avatar yang tidak cocok, misalnya \"tampilkan yang belum pasti\".\n\n### 8.5.1 Susunan per calon\n\nTampilan kedua di ruang Senat dan MWA. Setiap kandidat berdiri di pelatarannya sendiri, dan anggota yang memilihnya berkumpul di depannya. Ada pelataran \"Belum ditentukan\", dan di MWA pelataran \"Rektor, tidak memilih\".\n\n- Di SA tersedia pilihan pertama, kedua, atau ketiga. Di MWA yang dipakai suara putaran 1 dengan tiga nama saat ini.\n- Pilihan diubah dengan menyeret orangnya ke pelataran atau kartu kandidat lain, atau dengan alat \"Beri suara\". Di MWA alat itu hanya menawarkan tiga nama yang lolos.\n- Melepas orang di kandidat yang sama, atau menahannya tanpa memindahkan, tidak mengubah apa pun, sehingga orang itu tetap mengikuti paket koalisinya.\n- Warna jas tetap menunjukkan koalisi, jadi terlihat koalisi mana yang suaranya terpecah.\n- Perubahan langsung berlaku di semua tampilan dan bisa diurungkan.\n\n### 8.6 Kinerja dan alternatif\n\n- Pakai `InstancedMesh` untuk avatar, kursi, dan bingkai. Susun avatar dari beberapa `InstancedMesh` per bagian (badan, kepala, rambut, lengan, kartu, cincin, pin) dan gerakkan matriks bagiannya. Motif batik memakai satu tekstur atlas. Target ≤ 150 draw call dan ≤ 300 ribu segitiga pada mode SA.\n- Di luar sidang, avatar diam dan render berhenti (`frameloop=\"demand\"`). Batasi `dpr` ke `[1, 1.5]`.\n- Ukur fps saat sidang diputar di jendela browser biasa 1920×1080 dengan GPU aktif, dan catat nama GPU-nya. Jangan memakai fps dari Playwright headless. Batas draw call berlaku untuk satu frame penuh, termasuk bayangan dan pantulan: matikan `renderer.info.autoReset` dan reset manual sekali per frame.\n- Semua geometri dan tekstur dibuat dari kode atau disimpan lokal. Tidak ada unduhan saat berjalan.\n- Beberapa komponen drei mengunduh dari CDN secara bawaan: `Environment` dengan `preset`, `MatcapTexture`, `NormalTexture`, `Cloud`, `useDetectGPU`, model Draco atau KTX2, dan `Text` tanpa font lokal. Jangan memakainya. Inisial digambar ke satu tekstur atlas. Nama lengkap saat ditunjuk memakai satu elemen HTML.\n- Sediakan **denah 2D** SVG dengan data dan interaksi yang sama. Denah ini tampil otomatis bila WebGL tidak tersedia, dan bisa dipilih kapan saja. Denah harus bisa dipakai dengan papan ketik dan pembaca layar.\n- Hormati `prefers-reduced-motion`: tanpa gerak kamera otomatis dan tanpa animasi avatar.\n\n### 8.7 Kampus 3D: Senat Akademik per fakultas dan sekolah\n\nTampilan kedua untuk tahap SA. Setiap unit asal anggota (18 fakultas, 2 sekolah, perpustakaan, dan pimpinan universitas) diwakili gedungnya sendiri, dengan anggotanya berdiri di depan.\n\n- **Denah**: tapak gedung, jalan, sungai, danau, dan taman dari OpenStreetMap, disimpan lokal di `kampus.json`. Tulisan \"© kontributor OpenStreetMap\" wajib tampil. Atap, warna dinding, jumlah lantai, dan ciri khas dicatat bersama sumber dan tingkat keyakinannya. Bagian yang diperkirakan harus disebut perkiraan di panel unit.\n- **Kampus UGM** (tampilan awal): maket kampus dengan letak sebenarnya. Atap gedung unit sewarna koalisinya, bangunan lain biru pucat, dan pepohonan hijau mint supaya kampusnya terang dan tidak mengganggu.\n- **Bangunan dan tempat ikonik** dimodelkan khusus: Grha Sabha Pramana beserta Lapangan Pancasila, Masjid Kampus dan menaranya, GIK, gerbang dan Bundaran UGM, Wisma KAGAMA, University Club, Stadion Pancasila, GOR Nusantara. Danau Lembah, Selokan Mataram, dan Kali Code cukup diberi label. Semuanya tidak ikut hitungan suara.\n- **Menjelajah**: cari gedung atau tempat dari daftar, putar, perbesar, lihat dari atas, dan kompas yang mengembalikan utara ke atas. Label yang bertabrakan disembunyikan mulai dari yang kurang penting.\n- **Menurut koalisi**: gedung berpindah dan berkumpul di area koalisinya. Koalisi yang bergabung ditaruh bersebelahan.\n- **Aturan kelompok**: gedung ikut koalisi yang anggotanya terbanyak di unit itu. Bila dua koalisi seimbang, atau yang belum pasti lebih banyak, gedung ditaruh di \"Belum pasti\". Warna baju tetap mengikuti koalisi tiap anggota, supaya unit yang terbelah terlihat.\n- **Memindahkan**: di peta, seret biasa menggeser peta dengan titik yang dipegang tetap di bawah kursor. Gedung diangkat dengan menahannya sebentar atau lewat alat \"Pindahkan\", lalu dilepas di kartu koalisi. Di tata letak koalisi, gedung langsung bisa diseret antararea. Selalu bisa diurungkan.\n- **Warna suara**: gedung bisa diwarnai menurut bagian anggotanya yang memilih seorang kandidat.\n- **Kelancaran**: sasarannya sama dengan §8.6. Ukur bergantian dengan halaman tanpa 3D di browser biasa, karena beban program lain di laptop ikut menurunkan angkanya.\n\n## 9 · Program kerja interaktif\n\n### 9.1 Data program\n\nSetiap program punya: judul singkat, masalah, usulan, penerima manfaat, klaster, horizon (100 hari / 1 tahun / 5 tahun), kebutuhan biaya (belum dihitung / rendah / sedang / tinggi), dampak (rendah / sedang / tinggi), tingkat kesulitan, program lain yang menjadi prasyarat, pihak yang terlibat, ukuran keberhasilan, risiko, status (gagasan / dimatangkan / siap dipaparkan), dan tanda **internal** atau **boleh dipaparkan**.\n\nSebelum disimpan, operator menentukan setiap baris tanpa nomor: program baru, subbutir dari baris di atas, catatan, atau lewati. Sumber tidak punya kolom judul, jadi usulkan judul paling panjang 80 karakter dari awal teks. Operator bisa mengubahnya, dan teks asli tetap disimpan utuh.\n\nImpor hanya mengisi teks asli dan judul. Kolom lain berstatus \"belum diisi\" sampai tim mengisinya. Jangan mengarang biaya, target, atau mitra. Semua program hasil impor bertanda **internal**.\n\nUsulan klaster awal, bisa diubah. Operator yang menempatkan program ke klaster: Kesejahteraan dosen dan tendik · Karier dan beban kerja · Mahasiswa dan inklusi · Riset dan kolaborasi ilmu · Pendanaan dan badan usaha · Aset dan infrastruktur · Organisasi dan layanan digital · Reputasi dan kemitraan.\n\n### 9.2 Tampilan\n\n1. **Peta gagasan.** Jaringan program yang mengelompok per klaster. Garis menghubungkan program yang saling bergantung. Klik membuka kartu program.\n2. **Matriks dampak dan kesulitan.** Kartu bisa digeser. Posisinya tersimpan sebagai penilaian tim.\n3. **Garis waktu.** 100 hari, 1 tahun, dan 5 tahun. Program yang bergantung pada program lain tidak bisa ditaruh lebih awal tanpa peringatan.\n4. **Kecocokan dengan kriteria SA.** Tabel program × lima kriteria Pasal 16. Kriteria yang belum didukung program apa pun terlihat jelas.\n5. **Relevansi per unit.** Program mana yang menyentuh fakultas atau unsur tertentu, diisi oleh tim. Ini yang mengisi saran program di panel anggota.\n\n### 9.3 Mode pemaparan\n\nRute `/paparan` menampilkan program sebagai rangkaian layar penuh untuk disajikan kepada SA, MWA, atau forum terbuka.\n\n- Hanya memuat program bertanda **boleh dipaparkan** dan berstatus **siap dipaparkan**.\n- Rute ini **tidak pernah** mengambil data orang, sikap, skenario, atau tindak lanjut. Pisahkan modul kuerinya, dan uji bahwa responsnya tidak memuat satu pun nama anggota.\n- Memakai tata letak sendiri tanpa navigasi, penanda internal, profil aturan, atau nama skenario, termasuk di judul tab dan PDF. Kolom risiko, pihak yang terlibat, dan teks asli impor tidak dikirim ke halaman ini.\n- `Esc` keluar dari layar penuh (kenali lewat `fullscreenchange`) dan menampilkan layar kosong \"Paparan selesai\" dengan tautan kembali. War Room tidak pernah muncul langsung di depan audiens, dan dibuka dengan samarkan nama aktif.\n- Bisa diekspor menjadi PDF.\n\n## 10 · Tampilan\n\n- Pemandangan 3D memenuhi layar. Kartu putih mengambang di atasnya: tiga angka utama di kiri atas, hasil di kanan, kartu koalisi di bawah, dan bilah alat kecil. Semua kartu bisa disembunyikan.\n- Bilah atas dan ruang rapat biru petrol. Kuning hanya untuk kandidat yang didukung, ambang, dan Menteri. Hindari kesan pusat komando militer, neon, dan angka berkedip.\n- Satu kotak pencarian untuk orang, fakultas, dan tempat. Kontras teks minimal 4,5:1.\n- Warna kandidat dipilih dari palet yang aman bagi buta warna, dan selalu disertai bentuk atau label. Jangan memakai hijau untuk kandidat utama dan merah untuk lawan.\n- Font disimpan lokal. Angka memakai lebar tetap dan format `id-ID`.\n- Bahasa Indonesia sehari-hari. Pakai \"mendukung\", \"condong\", \"belum pasti\", \"kurang mendukung\", \"tidak mendukung\". Hindari istilah perang untuk orang.\n- Ukuran utama 1920×1080 di layar rapat dan 1366×768 di laptop. Pengisian data tetap bisa dipakai di lebar 768 px.\n- **Samarkan nama** (`Ctrl+Shift+H`): nama dan inisial diganti kode seperti \"SA-27\" yang tidak mengikuti urutan Excel. Jabatan, instansi, dan catatan disembunyikan. Berlaku di seluruh aplikasi, termasuk judul tab dan ruang 3D, kecuali cetakan per PIC (§7.5) yang memuat nama setelah operator mengonfirmasi. Aktif secara bawaan setiap aplikasi dibuka. Di sebelah sakelarnya tampil peringatan: \"Unit dan posisi kursi masih bisa menunjukkan orangnya. Jangan bagikan tangkapan layar.\"\n\n## 11 · Teknis dan keamanan\n\n### 11.1 Stack\n\nPatok versi persis di `package.json`.\n\n- Node 24.22.x, Next.js 16.4.6 (App Router), React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, shadcn/ui.\n- better-sqlite3 13.2.0, drizzle-orm 0.45.4, zod 4.6.7.\n- three 0.188.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9. Fiber versi ini membatasi React di bawah 19.4, jadi jangan menaikkan React.\n- exceljs 4.4.0 (baca dan tulis `.xlsx`), d3-force, d3-scale, d3-shape, pdf-lib.\n- Vitest 5.1.2, Playwright 1.65.1 (Chromium), @axe-core/playwright, Biome 2.6.9.\n\nPaket pendukung yang boleh dipasang tanpa bertanya: drizzle-kit, tsx, plugin build Tailwind, paket `@types/*` untuk pustaka di atas (termasuk `@types/three` 0.188.0), dan paket yang dipasang shadcn/ui. Patok versi yang belum tertulis saat W1 dan catat di `docs/PLAN.md`.\n\n**Node.** Versi 24.22.3 ada di `E:\\satu-kampus\\.local\\node-v24.22.3-win-x64`. Node bawaan laptop versi lain (26). Taruh folder itu di depan PATH pada setiap perintah `npm` dan `node`, dan pastikan `node -v` cocok sebelum memasang paket. Jangan mengubah isi folder Satu Kampus. Pada W1, buat `warroom.cmd` yang mengatur PATH yang sama, menjalankan `npm run warroom` di jendela konsol itu, dan membuka browser otomatis setelah server siap. Menutup jendela konsol mematikan server. Buat juga `periksa-rahasia.cmd` dengan PATH yang sama.\n\nWindows 11 dengan PowerShell 5.1: tidak ada `&&`. Skrip npm harus lintas platform. Bila `npm` diblokir execution policy, pakai `npm.cmd`.\n\n### 11.2 Susunan kode\n\n```\nsrc/app/            rute\nsrc/fitur/          senat, mwa, simulasi, ruang, program, paparan, data\nsrc/lib/mesin/      aturan, sa, mwa, simulasi, pengaruh, acak\nsrc/lib/kursi/      susunKursi\nsrc/lib/impor/      baca-xlsx, pemetaan, pemeriksaan, perbandingan\nsrc/db/             skema, kueri, kueri-paparan (terpisah)\nscripts/            data-contoh, periksa-rahasia, cadangan\ncontoh/             pemetaan-contoh.xlsx\n```\n\n### 11.3 Keamanan localhost\n\n- Server hanya mendengar di `127.0.0.1`. Tolak permintaan dengan header `Host` selain `127.0.0.1:\u003cport>` dan `localhost:\u003cport>`, serta permintaan yang mengubah data dengan `Origin` asing. Ini mencegah situs lain di browser membaca data lewat localhost.\n- Content Security Policy tanpa sumber luar, dipasang lewat `proxy.ts` dengan nonce per permintaan. Semua halaman dirender dinamis, dan `cacheComponents` tidak dipakai. Izinkan `style-src-attr 'unsafe-inline'` dan `worker-src 'self' blob:`. `'unsafe-eval'` hanya untuk mode pengembangan. Uji CSP pada hasil build.\n- Tidak ada CDN, font daring, analitik, atau telemetri (`NEXT_TELEMETRY_DISABLED=1`).\n- Tidak ada fitur AI saat aplikasi berjalan. Data anggota tidak boleh keluar dari laptop.\n- Data asli selalu dibuka dari hasil `next build`, bukan `next dev`. Respons berisi data anggota memakai `Cache-Control: no-store` dan tidak masuk cache Next. Data anggota tidak disimpan di `localStorage` atau `sessionStorage`, dan URL hanya memuat id. Halaman bertanda `translate=\"no\"` dan formulir memakai `autocomplete=\"off\"`, supaya nama tidak terkirim ke layanan terjemahan atau tersimpan di browser.\n- `.gitignore`: `node_modules/`, `.next/`, `data/`, `cadangan/`, `*.db*`, `*.log`, `*.xlsx` kecuali `contoh/pemetaan-contoh.xlsx`, `.env*`, `test-results/`, `playwright-report/`.\n- Kait pre-commit menolak `.xlsx` selain berkas contoh, semua `.db*`, dan berkas di `data/` atau `cadangan/`. Simpan di `.githooks/` dan pasang lewat `git config core.hooksPath .githooks`. Jangan memakai `--no-verify`.\n- Log hanya memuat id, bukan nama atau sikap.\n- Cadangan dienkripsi dengan kata sandi pilihan operator (AES-256-GCM, kunci dari scrypt, memakai `node:crypto`). Kata sandi tidak disimpan. Ambil salinan dengan `db.serialize()` di memori lalu enkripsi, tanpa menulis salinan terbuka ke disk. Pemulihan memeriksa kata sandi dan keutuhan data dulu, menutup koneksi, menghapus `-wal` dan `-shm`, baru mengganti berkas. Sediakan tes bolak-baliknya.\n- Tombol **Hapus semua data** dengan konfirmasi ketik, untuk dipakai setelah pemilihan selesai. Tombol ini menutup koneksi, menghapus basis data beserta `-wal`, `-shm`, dan salinan sebelum migrasi, lalu menanyakan apakah cadangan ikut dihapus. Setelah itu tampilkan yang harus dihapus sendiri: Excel asli, cadangan di tempat lain, PDF, dan kertas cetakan.\n\n### 11.4 Bila nanti dipakai tim\n\nJangan membangun login sekarang. Cukup jaga agar mudah ditambahkan: semua akses data lewat `src/db/kueri`, setiap perubahan mencatat `dicatat_oleh`, dan tidak ada data anggota di kode sisi browser selain yang sedang ditampilkan. Membuka aplikasi ke jaringan lain adalah keputusan §15.\n\n## 12 · Gerbang mutu\n\n| Gerbang | Lulus bila |\n|---|---|\n| Tipe dan lint | `tsc --noEmit` dan `biome check` bersih |\n| Mesin | Semua nilai §6.3 dan sifat §6.6 lulus |\n| Impor | Excel contoh terbaca penuh. Setiap keanehan §5.1 dan pemeriksaan §5.4 punya tes |\n| Simulasi | 10.000 percobaan berantai ≤ 3 detik di laptop pemilik, dan UI tetap responsif |\n| 3D | Mode SA ≥ 30 fps dan memenuhi batas §8.6, diukur di laptop pemilik |\n| Denah 2D | Semua tindakan di 3D bisa dilakukan di denah dengan papan ketik |\n| Aksesibilitas | axe tanpa temuan serious atau critical di setiap rute, kedua tema |\n| Jaringan | Tes Playwright membuka setiap rute, termasuk `/ruang` dalam kedua mode, dan mencatat nol permintaan ke luar `127.0.0.1` serta nol pelanggaran CSP ke alamat luar. Periksa peristiwa `securitypolicyviolation`, karena permintaan yang diblokir CSP tidak muncul di daftar permintaan |\n| Paparan | Respons `/paparan` tidak memuat nama anggota, sikap, atau program internal |\n| Cetakan | Cetakan per PIC tidak memuat sikap, hasil, atau catatan |\n| Rahasia | Di folder proyek, satu-satunya `.xlsx` adalah berkas contoh dan satu-satunya basis data adalah `data/contoh.db`. Riwayat git tidak memuat `.xlsx` lain, `.db`, atau isi `data/` dan `cadangan/`. Nama asli diperiksa pemilik dengan `periksa-rahasia.cmd`, yang membandingkan nama di basis data asli dengan isi folder dan riwayat git, lalu hanya mencetak jumlah dan letak temuan. Agent menguji skrip itu dengan data contoh dan menulis \"menunggu pemeriksaan pemilik\" |\n| Alur rapat | Impor → peta → skenario → sidang 3D → cetak tindak lanjut selesai ≤ 15 menit dengan data contoh |\n\n## 13 · Tahap\n\nBerhenti di akhir setiap tahap. Gerbang diuji pada rute dan layar yang sudah ada di tahap itu, lalu diulang penuh di W6. Setiap laporan memuat apa yang jadi, bukti gerbang, yang belum diukur, dan keputusan yang menunggu pemilik.\n\n| Tahap | Hasil | Selesai bila |\n|---|---|---|\n| **W0** Rancangan | `docs/SPEC.md`, `docs/PLAN.md`, `AGENTS.md`, `CLAUDE.md`, dan satu pratinjau HTML statis berisi Ringkasan, peta MWA, dan sketsa ruang 3D dengan data fiktif | Pemilik menyetujui arah tampilan |\n| **W1** Kerangka dan impor | Aplikasi berjalan di `127.0.0.1`, dua basis data, data contoh, alur impor lengkap termasuk program, layar kandidat, samarkan nama, `warroom.cmd`, `periksa-rahasia.cmd`, keamanan §11.3 kecuali cadangan dan hapus semua data | Gerbang impor, jaringan, dan rahasia lulus |\n| **W2** Mesin | Semua fungsi §6 dengan tes, termasuk `putarUlang` | Gerbang mesin dan simulasi lulus |\n| **W3** Peta dan simulasi | Ringkasan, Senat, MWA, panel anggota, Simulasi, tindak lanjut, serta layar profil aturan dan asumsi di `/data` | Satu skenario bisa dibuat, dibandingkan, dan dicetak. Mengganti profil aturan mengubah hasil di semua layar. Gerbang cetakan lulus |\n| **W4** Ruang 3D | Ruang, dua susunan kursi, avatar, sidang, kampus per fakultas (§8.7), denah 2D | Gerbang 3D dan denah lulus |\n| **W5** Program | Lima tampilan program dan mode pemaparan | Gerbang paparan lulus |\n| **W6** Pemantapan | Cadangan, hapus data, aksesibilitas, uji alur rapat, `docs/PANDUAN.md` untuk operator | Semua gerbang §12 punya hasil |\n\n## 14 · Pesan siap kirim per tahap\n\nKirim satu pesan per percakapan.\n\n### W0 · Rancangan\n\n```text\nBaca docs/PROMPT.md mulai dari \"## 1 · Konteks\" sampai selesai (abaikan Bagian 0) dan lihat docs/acuan/ruang-rapat.webp.\n\nKerjakan Tahap W0 saja. Tulis docs/SPEC.md, docs/PLAN.md, AGENTS.md, dan CLAUDE.md. Buat docs/pratinjau/index.html yang bisa dibuka tanpa server: layar Ringkasan, peta MWA dengan bobot Menteri, dan sketsa ruang rapat. Pakai data fiktif.\n\nPerubahan keputusan dari pemilik: tidak ada.\n(Ganti baris di atas bila ada. Perubahan ini mengalahkan isi prompt. Catat di docs/SPEC.md dan AGENTS.md beserta bagian yang terpengaruh.)\n\nSebutkan bagian prompt yang bertentangan atau kurang jelas, beserta usulanmu. Jangan memasang paket. Jangan meminta atau membuka Excel asli. Berhenti setelah laporan docs/laporan/W0.md selesai.\n```\n\n### W1 · Kerangka dan impor\n\n```text\nBaca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).\n\nKerjakan Tahap W1 saja, sesuai barisnya di §13. Bagian terpenting: §4, §5, §7, §9.1, §10, §11. Pakai data contoh. Jangan menjalankan npm run warroom.\n\nMulai dari scripts/data-contoh.mts yang meniru semua keanehan Excel di §5.1, lalu tulis tes impor sampai gagal, baru implementasikan. Pasang penjagaan Host, Origin, dan CSP sejak awal. Uji hanya dengan contoh/pemetaan-contoh.xlsx. Impor program dari .xlsx dan .md termasuk tahap ini.\n\nDi akhir, jelaskan langkah saya membuka warroom.cmd dan mengimpor Excel asli sendiri. Berhenti setelah docs/laporan/W1.md selesai.\n```\n\n### W2 · Mesin hitung\n\n```text\nBaca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).\n\nKerjakan Tahap W2 saja, sesuai barisnya di §13. Bagian terpenting: §4, §6, §8.4. Pakai data contoh. Jangan menjalankan npm run warroom.\n\nUbah setiap baris §6.3 dan setiap sifat §6.6 menjadi tes, tunjukkan tesnya gagal, lalu implementasikan. Pakai bilangan bulat untuk bobot MWA. Semua keacakan berseed.\n\nLaporkan waktu 10.000 percobaan berantai dan tampilkan contoh hasil dari data sintetis. Berhenti setelah docs/laporan/W2.md selesai.\n```\n\n### W3 · Peta dan simulasi\n\n```text\nBaca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0). Lihat juga docs/pratinjau/index.html.\n\nKerjakan Tahap W3 saja, sesuai barisnya di §13. Bagian terpenting: §5.5, §6, §7, §10. Pakai data contoh. Jangan menjalankan npm run warroom.\n\nBangun Ringkasan, Senat, MWA, panel anggota, Simulasi, tindak lanjut, serta layar profil aturan dan asumsi. Setiap angka peluang menampilkan asumsi, galat, dan waktu data. Pastikan mode samarkan nama berlaku di semua layar dan judul tab.\n\nBuka aplikasinya di browser dan periksa di 1920×1080, 1366×768, dan 768 px pada kedua tema. Berhenti setelah docs/laporan/W3.md selesai.\n```\n\n### W4 · Ruang rapat 3D\n\n```text\nBaca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0). Lihat juga docs/acuan/ruang-rapat.webp.\n\nKerjakan Tahap W4 saja, sesuai barisnya di §13. Bagian terpenting: §6.4, §7.3, §8, §10. Pakai data contoh. Jangan menjalankan npm run warroom.\n\nUrutannya: tes dan fungsi susunKursi, denah 2D, ruangan, avatar instanced, kamera, animasi sidang, lalu kampus 3D (§8.7). Animasi memutar hasil dari mesin W2, tidak menghitung sendiri. Avatar tidak meniru wajah siapa pun.\n\nUkur fps, draw call, dan jumlah segitiga pada mode SA dengan 90 orang. Bandingkan tangkapan layar sudut \"Pintu masuk\" dengan foto acuan. Berhenti setelah docs/laporan/W4.md selesai.\n```\n\n### W5 · Program\n\n```text\nBaca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).\n\nKerjakan Tahap W5 saja, sesuai barisnya di §13. Bagian terpenting: §4.1, §9, §10. Pakai data contoh. Jangan menjalankan npm run warroom.\n\nBangun lima tampilan program dan rute /paparan di atas data program yang sudah diimpor sejak W1. Kolom yang tidak ada di sumber dibiarkan \"belum diisi\". Pisahkan kueri paparan dari kueri lain, lalu buktikan dengan tes bahwa /paparan tidak memuat data orang atau program internal.\n\nBerhenti setelah docs/laporan/W5.md selesai.\n```\n\n### W6 · Pemantapan\n\n```text\nBaca AGENTS.md, docs/SPEC.md, docs/PLAN.md, laporan tahap sebelumnya di docs/laporan, dan docs/PROMPT.md dari §1 sampai §15 (abaikan Bagian 0).\n\nKerjakan Tahap W6 saja, sesuai barisnya di §13. Bagian terpenting: §11, §12, §15. Pakai data contoh. Jangan menjalankan npm run warroom.\n\nBangun cadangan terenkripsi, pemulihan, dan hapus semua data. Jalankan semua gerbang §12 dan tulis hasil terukurnya dalam satu tabel. Lakukan alur rapat dari awal sampai akhir dengan data contoh dan catat waktunya.\n\nTulis docs/PANDUAN.md untuk operator yang bukan programmer. Berhenti setelah docs/laporan/W6.md selesai.\n```\n\n## 15 · Berhenti dan tanya pemilik\n\nBerhenti dan minta keputusan sebelum:\n\n- membuka aplikasi ke jaringan selain `127.0.0.1`, memasangnya di server, atau menyambungkannya ke layanan luar;\n- mengirim data anggota ke layanan AI mana pun;\n- membaca Excel asli, menjalankan `npm run warroom`, atau membuka folder data asli;\n- mengubah angka atau tafsir di §4 dan §6;\n- memakai logo resmi UGM, atau mengunduh foto orang dari internet;\n- menambah pustaka di luar daftar §11.1;\n- menghapus data atau riwayat git.\n\n## 16 · Sumber\n\n- [PerMWA UGM Nomor 3 Tahun 2016](https://hukor.ugm.ac.id/wp-content/uploads/sites/42/download-manager-files/1726631382wpdm_PerMWA-3-Tahun-2016-Tata-Cara-Seleksi-Calon-Rektor-dan-Pemilihan-Rektor-UGM.pdf): seluruh pasal di §4.1.\n- [PerMWA UGM Nomor 1 Tahun 2022](http://simpan.ugm.ac.id/s/HzwjCDdknuuONBK): perubahan Pasal 3, 5, 8, 14, 15, dan 21.\n- [Berita UGM, pemilihan Rektor 2017](https://ugm.ac.id/id/berita/13700-panut-mulyono-terpilih-sebagai-rektor-baru-ugm): 25 suara, bobot wakil Menteri, dan urutan putaran.\n- [Berita UGM, seleksi SA 2022](https://ugm.ac.id/id/berita/22496-tiga-calon-rektor-ugm-periode-2022-2027-terseleksi/): penilaian lima kriteria oleh SA.\n- [Berita UGM, pemilihan Rektor 2022](https://ugm.ac.id/id/berita/22521-ova-emilia-terpilih-sebagai-rektor-ugm-periode-2022-2027): total 25 suara, Rektor tidak memilih.\n\nDiakses 23 Desember 2026. Catatan \"satu orang tiga suara\" berasal dari tim dan belum punya sumber resmi.\n"</script>
+<script>
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const simpan={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let tk;const kabar=t=>{const e=$('#kabar');e.textContent=t;e.classList.add('ada');clearTimeout(tk);tk=setTimeout(()=>e.classList.remove('ada'),1800)};
+async function salin(t){try{await navigator.clipboard.writeText(t);kabar('Tersalin');return}catch{}const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();kabar(ok?'Tersalin':'Gagal menyalin. Pilih teksnya lalu tekan Ctrl+C')}
+$('#semua').onclick=()=>salin(JSON.parse($('#md').textContent));
+$$('.dok pre').forEach(p=>{const d=document.createElement('div');d.className='kb';p.replaceWith(d);const b=document.createElement('button');b.type='button';b.className='btn kedua';b.textContent='Salin';b.onclick=()=>salin(p.innerText);d.append(p,b)});
+$$('[data-salin]').forEach(b=>b.onclick=()=>salin($('#'+b.dataset.salin).textContent));
+$$('.tahap input').forEach(c=>{const li=c.closest('li'),k='wr-'+c.id;c.checked=simpan.get(k)==='1';const f=()=>li.classList.toggle('usai',c.checked);f();c.onchange=()=>{simpan.set(k,c.checked?'1':'0');f()}});
+const akar=document.documentElement,t0=simpan.get('wr-tema');if(t0)akar.dataset.tema=t0;
+$('#tema').onclick=()=>{const g=akar.dataset.tema?akar.dataset.tema==='gelap':matchMedia('(prefers-color-scheme:dark)').matches;akar.dataset.tema=g?'terang':'gelap';simpan.set('wr-tema',akar.dataset.tema)};
+const tl=new Map($$('nav a').map(a=>[a.hash.slice(1),a]));const jd=[...tl.keys()].map(id=>document.getElementById(id)).filter(Boolean);let rq=0;const tandai=()=>{rq=0;let k=null;for(const e of jd)if(e.getBoundingClientRect().top<innerHeight*.3)k=e.id;if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=jd[jd.length-1].id;tl.forEach((a,id)=>{const y=id===k;a.classList.toggle('aktif',y);y?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};addEventListener('scroll',()=>{rq||(rq=requestAnimationFrame(tandai))},{passive:true});tandai();
+// Denah: 0 = Menteri, 18 = Rektor, 1..17 = anggota lain
+const S=Array(19).fill(0),NS='http://www.w3.org/2000/svg',svg=$('#denah'),el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+svg.append(el('path',{class:'meja',d:'M110 316V104Q110 78 136 78H384Q410 78 410 104V316H368V120H152V316Z'}));
+const pos=[[260,44]];for(let i=0;i<3;i++)pos.push([203-i*38,48],[317+i*38,48]);for(let i=0;i<5;i++)pos.push([84,104+i*46],[436,104+i*46]);pos.push([178,150],[342,150]);
+const nama=i=>i===0?'Menteri':i===18?'Rektor':'Anggota '+i,ket=['belum mendukung','mendukung','absen'];
+pos.forEach(([x,y],i)=>{const g=el('g',{class:'kursi'}),r=i===0?25:16;const c=el('circle',{cx:x,cy:y,r}),t=el('text',{x,y});t.textContent=i===0?'35%':i===18?'R':i;g.append(c,t);if(i===18){g.classList.add('rektor');g.setAttribute('role','img');g.setAttribute('aria-label','Rektor, tanpa hak suara')}else{g.setAttribute('role','button');g.setAttribute('tabindex','0');const f=()=>{S[i]=(S[i]+1)%3;gambar()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})}g.dataset.i=i;svg.append(g)});
+const fm=x=>x.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+function hitung(cara){const n=S.slice(1,18).filter(x=>x!==2).length,d=S.slice(1,18).filter(x=>x===1).length,hm=S[0]!==2;let o=cara==='persen'?65:1,m=cara==='persen'?35*n:Math.round(n*35/65);if(!hm){o=1;m=0}const T=o*n+m,v=o*d+(S[0]===1?m:0);let kurang=null;for(let x=0;x<=n-d;x++)if(2*(v+o*x)>T){kurang=x;break}return{n,T,v,p:T?100*v/T:0,h:!T?'kosong':2*v>T?'menang':2*v===T?'seri':'belum',kurang}}
+function gambar(){$$('.kursi',svg).forEach(g=>{const i=+g.dataset.i;if(i===18)return;g.classList.toggle('dukung',S[i]===1);g.classList.toggle('absen',S[i]===2);g.setAttribute('aria-label',nama(i)+', '+ket[S[i]])});
+const a=hitung('persen'),b=hitung('bulat');const k=(j,r)=>{const s=r.h==='kosong'?'Tidak ada pemilih':r.h==='menang'?'Lebih dari 50%, langsung terpilih':(r.h==='seri'?'Tepat 50%, belum menang. ':'')+(r.kurang===null?'Suara yang ada belum cukup':'Kurang '+r.kurang+' anggota'+(S[0]===0?' bila Menteri tidak ikut mendukung':''));return `<div class="hasil"><h3>${j}</h3><div class="bilah"><b style="width:${r.p}%"></b><u></u></div><div class="angka">${r.v.toLocaleString('id-ID')} dari ${r.T.toLocaleString('id-ID')} (${fm(r.p)}%)</div><div class="putusan">${s}</div></div>`};
+const hadir=S.slice(0,18).filter(x=>x!==2).length+1;
+$('#hasil').innerHTML=(a.h!==b.h?'<p class="beda">Hasil kedua cara berbeda. Pastikan cara pembulatan di aturan resmi.</p>':'')+k('Cara persen (Pasal 23)',a)+k('Cara bulat (seperti 2017)',b)+`<p style="font-size:14px;color:var(--redup);margin:0">Hadir ${hadir} dari 19, termasuk Rektor. ${hadir>=13?'Kuorum terpenuhi.':'Kuorum 13 belum terpenuhi, rapat ditunda 2×15 menit lalu dinyatakan sah.'}</p>`}
+gambar();
+
+// ---- Senat Akademik: satu orang tiga suara
+const UNIT=[['Pimpinan Universitas',6],['Biologi',4],['Ekonomika dan Bisnis',5],['Farmasi',5],['Filsafat',4],['Geografi',4],['Hukum',4],['Ilmu Budaya',5],['ISIPOL',4],['Kedokteran Gigi',4],['Kedokteran Hewan',4],['FK-KMK',5],['Kehutanan',4],['MIPA',5],['Pertanian',5],['Peternakan',4],['Psikologi',4],['Teknik',5],['Teknologi Pertanian',4],['Sekolah Vokasi',3],['Sekolah Pascasarjana',1],['Perpustakaan dan Arsip',1]];
+const WR=['var(--biru)','#d98e04','#0f9d76','#c2608f','#7c6bd6','#cf5a1c','#8b8424','#4aa3c7'],nk=j=>j?'Kandidat '+'ABCDEFGH'[j]:'Kandidat kami';
+const Y=[];UNIT.forEach(([u,n],k)=>{for(let i=0;i<n;i++)Y.push({u:k,no:i+1,v:new Set(),absen:false})});
+let jml=6,kuas=0,fok=0;const dsa=$('#denahsa');
+dsa.append(el('path',{class:'meja',d:'M144 384V126Q144 104 166 104H454Q476 104 476 126V384H446V134H174V384Z'}));
+Y.forEach((a,i)=>{const c=Math.floor(i/3),r=i%3,[x,y]=c<9?[126-r*25,374-c*30]:c<21?[156+(c-9)*28,86-r*25]:[494+r*25,134+(c-21)*30];
+const g=el('g',{class:'ks',role:'button',tabindex:i?-1:0});a.w=[0,1,2].map(k=>{const s=-Math.PI/2+k*2*Math.PI/3,e=s+2*Math.PI/3,p=el('path',{d:`M${x} ${y}L${x+10.5*Math.cos(s)} ${y+10.5*Math.sin(s)}A10.5 10.5 0 0 1 ${x+10.5*Math.cos(e)} ${y+10.5*Math.sin(e)}Z`});g.append(p);return p});
+g.append(el('circle',{cx:x,cy:y,r:10.5,'pointer-events':'all'}));a.g=g;
+const klik=()=>{pindah(i,false);const p=terap(a,true);gambarSA(p||'')};
+g.addEventListener('click',klik);g.addEventListener('mouseenter',()=>$('#infosa').textContent=ketsa(a));g.addEventListener('focus',()=>$('#infosa').textContent=ketsa(a));
+g.addEventListener('keydown',e=>{const d={ArrowRight:3,ArrowLeft:-3,ArrowUp:1,ArrowDown:-1}[e.key];if(d){e.preventDefault();pindah(Math.max(0,Math.min(89,i+d)),true)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();klik()}});dsa.append(g)});
+function pindah(i,f){Y[fok].g.setAttribute('tabindex',-1);fok=i;Y[i].g.setAttribute('tabindex',0);if(f)Y[i].g.focus()}
+const ketsa=a=>`${UNIT[a.u][0]}, kursi ${a.no}: ${a.absen?'absen':a.v.size?[...a.v].sort().map(nk).join(', ')+(a.v.size<3?` (sisa ${3-a.v.size} suara)`:''):'belum memberi suara'}`;
+function terap(a,balik){if(kuas===-1){a.absen=balik?!a.absen:true;if(a.absen)a.v.clear();return}if(a.v.has(kuas)){if(balik)a.v.delete(kuas);return}if(a.absen)a.absen=false;if(a.v.size>=3)return 'Anggota itu sudah memakai tiga suaranya. Batalkan salah satu dulu.';a.v.add(kuas)}
+function hitungSA(){const H=Y.filter(a=>!a.absen),v=Array(jml).fill(0),buka=Array(jml).fill(0);let sisa=0;H.forEach(a=>{const r=3-a.v.size;sisa+=r;a.v.forEach(j=>v[j]++);if(r)for(let j=0;j<jml;j++)if(!a.v.has(j))buka[j]++});
+// aman: tidak mungkin ada tiga lawan yang menyamai. Syarat ini cukup, jadi "pasti" tidak pernah keliru
+const aman=(a,s)=>{const d=[];for(let j=1;j<jml;j++){const k=Math.max(0,a-v[j]);if(k<=buka[j])d.push(k)}if(d.length<3)return true;d.sort((x,y)=>x-y);return d[0]+d[1]+d[2]>s};
+let perlu=null;for(let x=0;x<=buka[0];x++)if(aman(v[0]+x,sisa-x)){perlu=x;break}
+const lawan=v.slice(1).sort((a,b)=>b-a),n=H.length,atas=lawan.filter(x=>x>v[0]).length,sama=lawan.filter(x=>x===v[0]).length;
+let h;if(!n)h='kosong';else if(sisa===0)h=atas>=3?'gugur':atas+sama>=3?'seri':'lolos';else if(perlu===0)h='pasti';else if(lawan[2]>v[0]+buka[0])h='mustahil';else h='belum';
+return{n,v,sisa,perlu,h,ambang:Math.floor(3*n/4)+1}}
+function gambarSA(pesan=''){Y.forEach(a=>{const s=[...a.v].sort();a.w.forEach((p,k)=>p.style.fill=k<s.length?WR[s[k]]:'var(--kode)');a.g.classList.toggle('absen',a.absen);a.g.classList.toggle('pilih',kuas>=0&&a.v.has(kuas));a.g.setAttribute('aria-label',ketsa(a))});
+$('#infosa').textContent=pesan||ketsa(Y[fok]);const r=hitungSA(),o=r.v.map((x,j)=>j).sort((a,b)=>r.v[b]-r.v[a]||a-b);
+const T={kosong:'Tidak ada anggota yang hadir.',lolos:'Kandidat kami lolos tiga besar.',gugur:'Kandidat kami tidak lolos tiga besar.',seri:'Seri di posisi ketiga. Peraturan belum mengatur penyelesaiannya.',pasti:'Kandidat kami pasti lolos, apa pun sisa suaranya.',mustahil:'Kandidat kami tidak bisa lolos lagi dengan sisa suara yang ada.',belum:'Belum pasti. '+(r.perlu===null?'Sisa suara tidak cukup untuk menjamin lolos, tetapi peluangnya masih ada.':`${r.perlu} suara lagi menjamin lolos.`)};
+$('#ringkassa').textContent=`${r.n} hadir, ${3*r.n} suara, ${r.sisa} belum terpakai. ${r.n>=61?'Kuorum terpenuhi.':'Kuorum 61 belum terpenuhi, rapat ditunda 2×15 menit lalu dinyatakan sah.'}`;
+$('#hasilsa').innerHTML=`<p class="putusan" aria-live="polite" style="margin:0 0 4px;font-size:17px">${T[r.h]}</p><p class="info" style="margin-top:0">Garis emas: ambang aman ${r.ambang} suara. Kandidat bisa lolos dengan suara lebih sedikit.</p><ol class="urut">${o.map((j,k)=>`<li class="${k===3?'batas':''}"><div class="${j?'':'kami'}"><span>${k+1}. ${nk(j)}</span><span>${r.v[j]}</span></div><div class="bilah"><b style="width:${r.n?100*r.v[j]/r.n:0}%;background:${WR[j]}"></b>${r.n?`<u style="left:${100*r.ambang/r.n}%"></u>`:''}</div></li>`).join('')}</ol>`}
+function gambarKuas(){$('#kuas').innerHTML=[...Array(jml).keys(),-1].map(j=>`<label><input type="radio" name="kuas" value="${j}"${j===kuas?' checked':''}>${j<0?'Tandai absen':`<i style="background:${WR[j]}"></i>${nk(j)}`}</label>`).join('')}
+$('#kuas').addEventListener('change',e=>{kuas=+e.target.value;gambarSA()});
+$('#unitsa').innerHTML=UNIT.map(([u,n],k)=>`<option value="${k}">${u} (${n})</option>`).join('');
+$('#beriunit').onclick=()=>{const k=+$('#unitsa').value,p=Y.filter(a=>a.u===k).filter(a=>terap(a,false)).length;gambarSA(p?`${p} anggota ${UNIT[k][0]} dilewati karena sudah memakai tiga suara.`:`Diterapkan ke ${UNIT[k][0]}.`)};
+$('#jmlsa').onchange=e=>{jml=+e.target.value;Y.forEach(a=>a.v.forEach(j=>{if(j>=jml)a.v.delete(j)}));if(kuas>=jml)kuas=0;gambarKuas();gambarSA()};
+$('#acaksa').onclick=()=>{Y.forEach(a=>{while(!a.absen&&a.v.size<3)a.v.add(Math.floor(Math.random()*jml))});gambarSA('Sisa suara diisi acak merata, bukan perkiraan.')};
+$('#kosongsa').onclick=()=>{Y.forEach(a=>{a.v.clear();a.absen=false});gambarSA('Semua suara dikosongkan.')};
+gambarKuas();gambarSA();
+})();
+</script>
+</body></html>

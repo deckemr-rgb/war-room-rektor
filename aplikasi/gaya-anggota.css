@@ -1,0 +1,43 @@
+/* Halaman Anggota. --u warna unit, --t tulisan di atasnya, --c warna koalisi atau calon. */
+.an-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.an-gambar{width:132px;height:96px;stroke:none;display:block}
+.an-simbol{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;color:color-mix(in srgb,var(--u) 45%,#0f2530);flex:none}.an-simbol svg{width:36px;height:36px;stroke-width:1.6}
+
+.an-alat{background:#fff;position:sticky;top:8px;z-index:3;padding:11px 14px}.an-alat .saring{margin:0}.an-alat input[type=search]{flex:1 1 150px;min-width:130px;max-width:260px}.an-alat .an-massal{margin-top:9px;padding-top:9px;border-top:1px solid var(--garis)}
+.an-semua-pilih{display:inline-flex;align-items:center;gap:7px;padding-right:4px;white-space:nowrap}
+
+/* Ubin fakultas */
+.an-ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:16px}
+.an-ubin button{display:grid;justify-items:center;align-content:end;gap:0;min-width:0;padding:7px 4px 6px;border:0;border-bottom:5px solid var(--u);border-radius:12px;background:color-mix(in srgb,var(--u) 13%,#fff);color:var(--tinta);text-align:center;line-height:1.25}
+.an-ubin button:hover{background:color-mix(in srgb,var(--u) 26%,#fff)}.an-ubin [aria-pressed=true],.an-ubin [aria-pressed=true]:hover{background:var(--u);color:var(--t)}
+.an-ubin span:not(.an-simbol),.an-ubin small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an-ubin button>span:not(.an-simbol){font-size:13px;font-weight:600}.an-ubin small{font-size:12px}
+.an-ubin .an-gambar{width:70px;height:51px}.an-ubin .an-simbol{width:42px;height:42px;margin:3px 0 6px}.an-ubin .an-simbol svg{width:25px;height:25px}
+.an-ubin .an-semua{--u:var(--petrol);--t:#fff;align-content:center}.an-ubin .an-semua span{white-space:normal!important}.an-ubin .an-semua b{font:600 25px/1.1 "Segoe UI Variable Display","Segoe UI",sans-serif}
+
+/* Kartu fakultas */
+.an-kisi{columns:2 480px;column-gap:14px}.an-satu{columns:auto}
+.an-kartu{break-inside:avoid;container-type:inline-size;background:#fff;border-radius:16px;margin:0 0 14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--u) 40%,#fff)}
+.an-kartu header{display:flex;align-items:center;gap:14px;padding:7px 14px 7px 10px;background:var(--u);color:var(--t);min-height:78px}.an-kartu header>div{flex:1;min-width:0}.an-kartu header p{margin:2px 0 0;font-size:13.5px}.an-kartu header .an-gambar{flex:none}.an-kartu header .an-simbol{margin-left:4px}
+.an-judul,button.teks.an-judul{color:inherit;font:600 18px/1.25 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}button.teks.an-judul{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);display:inline}button.teks.an-judul:hover{background:none;text-decoration-color:currentColor}
+.an-kartu header .bulat{background:none;border-color:currentColor;color:inherit}.an-kartu header .bulat:hover{background:var(--t);color:var(--u)}.an-kartu header :focus-visible{outline-color:currentColor}
+.an-ringkas{padding:11px 14px 10px;background:color-mix(in srgb,var(--u) 9%,#fff)}.an-bilah{display:flex;gap:2px;height:9px;margin-bottom:7px}.an-bilah i{border-radius:3px}.an-ringkas p{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;font-size:13px}.an-dukung{margin-left:auto}.an-dukung::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kuning);box-shadow:0 0 0 2px #7d5f00;margin:0 8px 0 2px;vertical-align:1px}
+.an-kartu ul{list-style:none;margin:0;padding:0}.an-kartu li{display:grid;grid-template-columns:16px 42px minmax(0,1fr) auto;gap:8px 11px;align-items:center;padding:11px 14px 12px}.an-kartu li+li{border-top:1px solid var(--garis)}.an-kartu li:hover{background:#f7fafc}.an-kartu li.an-absen,.an-kartu li.an-absen:hover{background:#eef2f5}
+.an-foto{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px solid var(--c);background:#e6eff4;color:var(--tinta);font:600 12.5px "Segoe UI",sans-serif;overflow:hidden;flex:none}.an-foto img{width:100%;height:100%;object-fit:cover}.an-absen .an-foto,.absen .an-foto{border-style:dashed}.an-absen img,.absen .an-foto img{filter:grayscale(1)}
+.an-nama{min-width:0;display:block;line-height:1.35}.an-nama button.teks{font-weight:600;color:var(--tinta);text-decoration-color:#a9bfcc;padding:0;display:inline;overflow-wrap:anywhere}.an-nama button.teks:hover{background:none;text-decoration-color:currentColor}.an-nama small{display:block;font-size:12.5px;color:var(--redup)}.an-kartu .an-absen small{color:#465d69}
+.an-tepi{display:flex;align-items:center;gap:4px}.an-tepi label{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 2px}
+.an-suara{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.an-tanpa{grid-column:1/-1;font-size:13px}
+.an-isian{position:relative;display:block;min-width:0}.an-isian select{width:100%;min-width:0;font-size:13px;padding:5px 4px 5px 29px;text-overflow:ellipsis}.an-isian i,.an-isian b{position:absolute;left:7px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--c);pointer-events:none}.an-isian i{width:12px;height:12px;margin-top:-6px;left:10px}
+.an-isian b{display:grid;place-items:center;color:var(--t);font:600 11.5px/1 "Segoe UI",sans-serif}.an-kosong b{background:#fff;color:#526a77;box-shadow:inset 0 0 0 1.500px #8ca0ac}.an-kami b{box-shadow:0 0 0 2.500px var(--kuning)}.an-kosong select{color:#526a77}
+
+/* Tampilan tabel */
+.an-daftar{padding-top:10px}.an-daftar td{padding:6px 8px}.an-daftar td select{min-width:122px;padding:5px 4px 5px 29px}.an-daftar .an-isian{min-width:122px}.an-siapa{display:flex;align-items:center;gap:10px;min-width:210px}.an-siapa .an-foto{width:36px;height:36px;font-size:11.5px}
+.an-kelompok th{padding:10px 0 0;border:0;color:inherit;font-weight:400}.an-kelompok th>div{display:flex;align-items:center;gap:12px;background:var(--u);color:var(--t);border-radius:10px;padding:4px 14px 4px 8px;font-size:13px}.an-kelompok .an-gambar{width:77px;height:56px}.an-kelompok .an-simbol{width:42px;height:42px}.an-kelompok .an-simbol svg{width:25px;height:25px}.an-kelompok .an-judul{font-size:16px}.an-kelompok small{display:block;font-size:13px}
+.an-kelompok :focus-visible{outline-color:currentColor}.an-ket{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:flex-end;background:#fff;color:var(--tinta);border-radius:8px;padding:4px 11px}.an-ket .an-dukung{margin-left:0}
+.an-daftar tbody tr:not(.an-kelompok) td:first-child{box-shadow:inset 4px 0 var(--u);padding-left:14px}
+
+/* Kartu yang lebar: pilihan sejajar dengan nama */
+@container (min-width:800px){.an-kartu li{grid-template-columns:16px 42px minmax(150px,1fr) minmax(0,560px) auto}.an-suara{grid-column:4;grid-row:1}.an-tepi{grid-column:5}}
+@container (max-width:440px){.an-suara{grid-template-columns:1fr 1fr}.an-kartu header{gap:9px;padding-right:10px}.an-kartu header .an-gambar{width:99px;height:72px}.an-judul,button.teks.an-judul{font-size:16px}.an-dukung{margin-left:0}.an-kartu li{gap:8px 9px;padding:11px 10px 12px}.an-tepi label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:1099px){.an-alat{position:static}}
+@media(max-width:640px){.an-alat .saring .utama{margin-left:0}.an-alat input[type=search]{max-width:none}.an-alat .saring select{max-width:calc(50% - 4px);flex:1 1 40%}.an-kisi{columns:auto}
+  .an-ubin{display:flex;overflow-x:auto;margin:0 -10px 14px;padding:4px 10px 8px;scrollbar-width:thin}.an-ubin button{flex:0 0 86px}.an-ubin .an-semua{order:-2}.an-ubin [aria-pressed=true]{order:-1}}
